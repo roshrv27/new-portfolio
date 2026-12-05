@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ravi Roshan — Senior Test Engineer &amp; Automation Lead</title>
+  <meta name="description" content="Ravi Roshan is a senior test engineer and automation lead with 12+ years in quality engineering, exploring AI-assisted QA and the Claude Certified Architect track.">
+  <meta name="theme-color" content="#fdf7ef">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var theme = "light";
+      try {
+        var stored = localStorage.getItem("portfolio-theme");
+        if (stored === "light" || stored === "dark") theme = stored;
+        else if (window.matchMedia("(prefers-color-scheme: dark)").matches) theme = "dark";
+      } catch (error) {}
+      root.setAttribute("data-theme", theme);
+      root.classList.add("js");
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Manrope:wght@400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="scroll-progress" aria-hidden="true"><span data-scroll-progress></span></div>
+
+  <header class="site-header" data-header>
+    <nav class="nav container" aria-label="Primary">
+      <a class="brand" href="#home" title="Back to top">
+        <span class="brand-mark" aria-hidden="true">RR</span>
+        <span class="brand-name">ravi roshan<span class="brand-dot">.</span></span>
+      </a>
+
+      <div class="nav-menu" id="nav-menu" data-nav-menu>
+        <ul class="nav-list">
+          <li><a class="nav-link" href="#about">About</a></li>
+          <li><a class="nav-link" href="#skills">Skills</a></li>
+          <li><a class="nav-link" href="#work">Work</a></li>
+          <li><a class="nav-link" href="#experience">Experience</a></li>
+          <li><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+        <a class="nav-menu-cta" href="#contact">Start a project
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" aria-pressed="false">
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 14.3A8.4 8.4 0 0 1 9.7 3.8a8.5 8.5 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        </button>
+        <a class="button button--small nav-cta" href="#contact">Let's talk</a>
+        <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+    <div class="nav-scrim" data-nav-scrim hidden></div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow" data-reveal><span class="status-dot" aria-hidden="true"></span> Senior Test Engineer <span class="eyebrow-sep" aria-hidden="true">/</span> Automation × AI</p>
+          <h1 class="hero-title" id="hero-title" data-reveal style="--delay: 80ms">I build automation that makes quality feel <em>effortless.</em></h1>
+          <p class="hero-lede" data-reveal style="--delay: 160ms">I'm Ravi Roshan — an automation engineer with 12+ years turning complex systems into dependable releases. Currently exploring AI architecture and the Claude Certified Architect track.</p>
+          <div class="hero-actions" data-reveal style="--delay: 240ms">
+            <a class="button" href="#work">Explore my work
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="button button--ghost" href="#contact">Let's connect</a>
+          </div>
+          <div class="hero-socials" data-reveal style="--delay: 320ms">
+            <span>Find me on</span>
+            <a href="https://github.com/roshrv27" target="_blank" rel="noreferrer noopener">GitHub</a>
+            <span class="social-dot" aria-hidden="true"></span>
+            <a href="mailto:roshan.rv27@gmail.com">Email</a>
+          </div>
+        </div>
+
+        <div class="hero-visual" data-reveal style="--delay: 200ms">
+          <div class="hero-art" aria-hidden="true">
+            <div class="art-sun"></div>
+            <svg class="art-birds" viewBox="0 0 100 32" aria-hidden="true">
+              <path d="M4 18c5-5 7-5 12 0M22 9c5-5 7-5 12 0M48 22c4-4 6-4 10 0M78 12c3-3 5-3 8 0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            <div class="art-meta art-meta--top"><span>Golden hour</span><span>06:42 pm</span></div>
+            <svg class="art-hills" viewBox="0 0 460 380" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0 232c54-28 91-15 135 4 38 16 74 18 117-2 65-31 116-17 208 24v122H0Z" fill="rgba(92,45,82,.48)"/>
+              <path d="M0 284c57-38 104-26 152-2 42 21 86 25 143-8 51-29 104-23 165 0v106H0Z" fill="rgba(59,29,62,.78)"/>
+              <path d="M0 334c65-38 125-30 184-4 50 22 95 24 151-2 44-20 84-19 125-3v55H0Z" fill="#2b1831"/>
+              <path d="M0 232c54-28 91-15 135 4 38 16 74 18 117-2 65-31 116-17 208 24" fill="none" stroke="rgba(255,196,128,.35)" stroke-width="1.2"/>
+            </svg>
+            <div class="art-meta art-meta--bottom"><span>Somewhere between<br>logic &amp; light.</span><span class="art-mark">©26</span></div>
+            <div class="art-grain"></div>
+          </div>
+
+          <div class="float-card float-card--role" aria-hidden="true">
+            <span class="avatar">RR</span>
+            <span class="float-copy"><small>Currently</small><strong>Senior Test Engineer</strong></span>
+          </div>
+          <div class="float-card float-card--status" aria-hidden="true">
+            <span class="status-dot"></span>
+            <span class="float-copy"><strong>Open to AI-forward work</strong><small>Quality × AI</small></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="container hero-foot">
+        <p class="hero-location">Based in Greater Noida, India <span aria-hidden="true">·</span> Working globally</p>
+        <a class="scroll-cue" href="#about"><span>Scroll to explore</span>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v11M3.5 9 8 13.5 12.5 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <p class="hero-clock"><span>Local time · IST</span><span data-clock>--:--</span></p>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span>Test strategy</span><i>✳</i><span>Automation architecture</span><i>✳</i><span>API quality</span><i>✳</i><span>CI/CD</span><i>✳</i><span>Team leadership</span><i>✳</i><span>AI-assisted QA</span><i>✳</i>
+        </div>
+        <div class="marquee-group">
+          <span>Test strategy</span><i>✳</i><span>Automation architecture</span><i>✳</i><span>API quality</span><i>✳</i><span>CI/CD</span><i>✳</i><span>Team leadership</span><i>✳</i><span>AI-assisted QA</span><i>✳</i>
+        </div>
+      </div>
+    </div>
+
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="section-kicker"><span>01</span> About</p>
+          <h2 class="section-title" id="about-title">A quality engineer's precision, an automation builder's mindset — with AI now in the <em>mix.</em></h2>
+        </div>
+        <div class="about-grid">
+          <div class="about-copy" data-reveal>
+            <p class="lead">For more than a decade, I've helped teams turn fragile testing cycles into dependable, automated release pipelines.</p>
+            <p>Across banking, pensions, automotive and energy, I've led cross-functional QA teams, designed hybrid automation frameworks, and built Python &amp; FastAPI solutions that make releases faster and more predictable.</p>
+            <p>Right now I'm deep in AI — studying Claude architecture at the Foundations and Professional level, and exploring how LLMs can sharpen test design, requirement analysis and everyday quality work.</p>
+            <div class="about-tags">
+              <span class="tag"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14s5-4.2 5-8A5 5 0 0 0 3 6c0 3.8 5 8 5 8Z" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="8" cy="6" r="1.8" fill="none" stroke="currentColor" stroke-width="1.3"/></svg> Greater Noida, IN</span>
+              <span class="tag">Remote-friendly</span>
+              <span class="tag">AI-forward</span>
+            </div>
+          </div>
+
+          <aside class="about-panel" aria-label="Quick facts" data-reveal style="--delay: 120ms">
+            <p class="panel-head"><span class="status-dot" aria-hidden="true"></span> Currently</p>
+            <p class="panel-title">Senior Test Engineer &amp; <strong>automation lead</strong></p>
+            <p class="panel-text">Quality leadership across banking &amp; finance and automotive programs.</p>
+            <div class="panel-divider"></div>
+            <dl class="facts">
+              <div><dt>Focus</dt><dd>Automation · AI · Quality</dd></div>
+              <div><dt>Experience</dt><dd>12+ years</dd></div>
+              <div><dt>Toolkit</dt><dd>Python · FastAPI · Selenium</dd></div>
+            </dl>
+            <a class="text-link" href="#contact">Start a conversation
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </aside>
+        </div>
+
+        <div class="stats" data-reveal>
+          <div class="stat"><p class="stat-number">12<span>+</span></p><p>Years in quality</p></div>
+          <div class="stat"><p class="stat-number">10<span>+</span></p><p>Years automating</p></div>
+          <div class="stat"><p class="stat-number">6</p><p>Engineers led</p></div>
+          <div class="stat"><p class="stat-number">5</p><p>Industry domains</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section band" id="skills" aria-labelledby="skills-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="section-kicker"><span>02</span> Skills</p>
+          <h2 class="section-title" id="skills-title">The tools I use to turn complexity into <em>confidence.</em></h2>
+        </div>
+
+        <div class="skills-grid">
+          <article class="skill-card" data-reveal>
+            <div class="skill-top">
+              <span class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m7 9 3 3-3 3M13 15h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="skill-index">01</span>
+            </div>
+            <h3>Automation architecture</h3>
+            <p>Hybrid frameworks, API-first suites and CI/CD pipelines designed to stay maintainable as products grow.</p>
+            <ul class="pill-list">
+              <li>Framework design</li><li>Test strategy</li><li>CI/CD</li><li>API testing</li>
+            </ul>
+          </article>
+
+          <article class="skill-card" data-reveal style="--delay: 80ms">
+            <div class="skill-top">
+              <span class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.4 2.8 8.2 7 10 4.2-1.8 7-5.6 7-10V6l-7-3Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m8.7 12 2.3 2.3 4.4-4.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="skill-index">02</span>
+            </div>
+            <h3>Quality leadership</h3>
+            <p>Building high-performing QA teams, shaping test plans and keeping delivery calm when the stakes are high.</p>
+            <ul class="pill-list">
+              <li>Team leadership</li><li>Test planning</li><li>Risk &amp; mitigation</li><li>Agile / Scrum</li>
+            </ul>
+          </article>
+
+          <article class="skill-card skill-card--accent" data-reveal style="--delay: 160ms">
+            <div class="skill-top">
+              <span class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.8c.6 4.3 2.4 6.1 6.7 6.7-4.3.6-6.1 2.4-6.7 6.7-.6-4.3-2.4-6.1-6.7-6.7 4.3-.6 6.1-2.4 6.7-6.7Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M18.5 15.5c.3 2 1.1 2.8 3.1 3.1-2 .3-2.8 1.1-3.1 3.1-.3-2-1.1-2.8-3.1-3.1 2-.3 2.8-1.1 3.1-3.1Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></span>
+              <span class="skill-index">03</span>
+            </div>
+            <h3>AI &amp; Claude architecture <span class="skill-tag">In progress</span></h3>
+            <p>Studying the Claude Certified Architect Foundations &amp; Professional track and exploring where AI genuinely makes quality work sharper.</p>
+            <ul class="pill-list">
+              <li>Prompt design</li><li>LLM workflows</li><li>Agentic QA</li><li>Claude architecture</li>
+            </ul>
+          </article>
+
+          <article class="skill-card" data-reveal style="--delay: 240ms">
+            <div class="skill-top">
+              <span class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3 8 4.5-8 4.5-8-4.5L12 3Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m4 12 8 4.5 8-4.5M4 16.5l8 4.5 8-4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="skill-index">04</span>
+            </div>
+            <h3>Engineering toolkit</h3>
+            <p>A practical stack for building test services, automating the boring parts and keeping everything running in the real world.</p>
+            <ul class="pill-list">
+              <li>Python</li><li>FastAPI</li><li>Selenium</li><li>JavaScript / Node.js</li><li>Java</li><li>SQL</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="toolbelt" data-reveal>
+          <p class="toolbelt-label">Daily toolkit</p>
+          <ul class="tool-pills">
+            <li>Python</li><li>FastAPI</li><li>Selenium</li><li>JavaScript</li><li>Node.js</li><li>Java</li><li>SQL</li><li>Taiko</li><li>Postman</li><li>SOAP UI</li><li>Jenkins</li><li>Git</li><li>JIRA</li><li>TestComplete</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="work" aria-labelledby="work-title">
+      <div class="container">
+        <div class="work-head">
+          <div class="section-head" data-reveal>
+            <p class="section-kicker"><span>03</span> Selected work</p>
+            <h2 class="section-title" id="work-title">Selected work in quality, automation &amp; <em>AI.</em></h2>
+          </div>
+          <div class="filters" data-filters role="group" aria-label="Filter projects" data-reveal>
+            <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">All</button>
+            <button class="filter" type="button" data-filter="automation" aria-pressed="false">Automation</button>
+            <button class="filter" type="button" data-filter="ai" aria-pressed="false">AI</button>
+            <button class="filter" type="button" data-filter="leadership" aria-pressed="false">Leadership</button>
+          </div>
+        </div>
+        <p class="sr-only" role="status" data-filter-status></p>
+
+        <div class="project-grid" data-project-grid>
+          <article class="project" data-category="automation" data-reveal>
+            <button class="project-media" type="button" data-project-open="sentinel" aria-haspopup="dialog" aria-label="View Sentinel case study">
+              <svg viewBox="0 0 640 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <defs>
+                  <linearGradient id="sentinel-bg" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#2b1831"/><stop offset=".55" stop-color="#4b2345"/><stop offset="1" stop-color="#8d3f4b"/>
+                  </linearGradient>
+                  <radialGradient id="sentinel-glow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0" stop-color="#ffb25e" stop-opacity=".6"/><stop offset="1" stop-color="#ffb25e" stop-opacity="0"/>
+                  </radialGradient>
+                  <pattern id="sentinel-dots" width="22" height="22" patternUnits="userSpaceOnUse">
+                    <circle cx="2" cy="2" r="1.1" fill="#ffe6c4" opacity=".28"/>
+                  </pattern>
+                </defs>
+                <rect width="640" height="480" fill="url(#sentinel-bg)"/>
+                <rect width="640" height="480" fill="url(#sentinel-dots)"/>
+                <circle cx="520" cy="80" r="190" fill="url(#sentinel-glow)"/>
+                <circle cx="520" cy="82" r="46" fill="#ffd18b" opacity=".85"/>
+                <g font-family="Manrope, sans-serif">
+                  <rect x="420" y="52" width="148" height="34" rx="17" fill="#ffffff" opacity=".08"/>
+                  <rect x="420" y="52" width="148" height="34" rx="17" fill="none" stroke="#ffffff" stroke-opacity=".18"/>
+                  <circle cx="439" cy="69" r="4" fill="#9ed49a"/>
+                  <text x="452" y="73" fill="#f6e7dc" font-size="12" font-weight="700" letter-spacing=".08em">CI PIPELINE</text>
+                  <rect x="92" y="104" width="456" height="290" rx="20" fill="#1b1223" opacity=".94" stroke="#ffffff" stroke-opacity=".14"/>
+                  <path d="M92 148h456" stroke="#ffffff" stroke-opacity=".09"/>
+                  <circle cx="118" cy="126" r="4.5" fill="#e76f63"/>
+                  <circle cx="134" cy="126" r="4.5" fill="#f2a13c"/>
+                  <circle cx="150" cy="126" r="4.5" fill="#9ed49a"/>
+                  <text x="176" y="130" fill="#b9a3ae" font-size="11" font-weight="600" letter-spacing=".06em">sentinel / smoke-suite</text>
+                  <rect x="122" y="172" width="26" height="8" rx="4" fill="#9d7a9f" opacity=".7"/>
+                  <rect x="156" y="172" width="96" height="8" rx="4" fill="#e76f63" opacity=".85"/>
+                  <rect x="260" y="172" width="52" height="8" rx="4" fill="#f2a13c" opacity=".8"/>
+                  <rect x="146" y="198" width="20" height="8" rx="4" fill="#9d7a9f" opacity=".5"/>
+                  <rect x="174" y="198" width="132" height="8" rx="4" fill="#f6e7dc" opacity=".42"/>
+                  <rect x="314" y="198" width="34" height="8" rx="4" fill="#9ed49a" opacity=".8"/>
+                  <rect x="146" y="224" width="20" height="8" rx="4" fill="#9d7a9f" opacity=".5"/>
+                  <rect x="174" y="224" width="74" height="8" rx="4" fill="#f6e7dc" opacity=".3"/>
+                  <rect x="256" y="224" width="88" height="8" rx="4" fill="#f2a13c" opacity=".55"/>
+                  <g>
+                    <rect x="122" y="254" width="286" height="38" rx="10" fill="#ffffff" opacity=".045"/>
+                    <circle cx="142" cy="273" r="9" fill="#9ed49a" opacity=".16"/>
+                    <path d="m138 273 3 3 5-6" fill="none" stroke="#9ed49a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                    <text x="162" y="277" fill="#e9d8cf" font-size="12">login flow — passed</text>
+                    <text x="366" y="277" fill="#9ed49a" font-size="11" text-anchor="end">0.84s</text>
+                  </g>
+                  <g>
+                    <rect x="122" y="300" width="286" height="38" rx="10" fill="#ffffff" opacity=".045"/>
+                    <circle cx="142" cy="319" r="9" fill="#9ed49a" opacity=".16"/>
+                    <path d="m138 319 3 3 5-6" fill="none" stroke="#9ed49a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                    <text x="162" y="323" fill="#e9d8cf" font-size="12">checkout — passed</text>
+                    <text x="366" y="323" fill="#9ed49a" font-size="11" text-anchor="end">1.12s</text>
+                  </g>
+                  <rect x="426" y="172" width="96" height="166" rx="12" fill="#ffffff" opacity=".045"/>
+                  <circle cx="474" cy="224" r="30" fill="none" stroke="#ffffff" stroke-opacity=".12" stroke-width="7"/>
+                  <circle cx="474" cy="224" r="30" fill="none" stroke="#f2a13c" stroke-width="7" stroke-linecap="round" stroke-dasharray="188" stroke-dashoffset="26" transform="rotate(-90 474 224)"/>
+                  <text x="474" y="230" fill="#ffe3bf" font-size="18" font-weight="700" text-anchor="middle">86%</text>
+                  <text x="474" y="272" fill="#c3adb8" font-size="9" letter-spacing=".12em" text-anchor="middle">COVERAGE</text>
+                  <text x="474" y="304" fill="#f6e7dc" font-size="11" text-anchor="middle">suite green</text>
+                  <rect x="64" y="346" width="204" height="76" rx="16" fill="#fffaf4" stroke="#2a1a24" stroke-opacity=".08"/>
+                  <circle cx="94" cy="384" r="15" fill="#e8f1e4"/>
+                  <path d="m87 384 5 5 9-11" fill="none" stroke="#5c8f58" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <text x="120" y="379" fill="#2a1a24" font-size="13" font-weight="800">Suite is green</text>
+                  <text x="120" y="398" fill="#7a646d" font-size="10.5">128 checks · 2m 14s</text>
+                </g>
+              </svg>
+              <span class="project-view">View case study
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </button>
+            <div class="project-info">
+              <div><h3>Sentinel</h3><p>A hybrid smoke suite built for trust at speed.</p></div>
+              <div class="project-meta"><span>Automation · Framework</span><span>Ongoing</span></div>
+            </div>
+          </article>
+
+          <article class="project" data-category="automation" data-reveal style="--delay: 80ms">
+            <button class="project-media" type="button" data-project-open="pulse" aria-haspopup="dialog" aria-label="View Pulse case study">
+              <svg viewBox="0 0 640 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <defs>
+                  <linearGradient id="pulse-bg" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#f8ead9"/><stop offset="1" stop-color="#f2d7c1"/>
+                  </linearGradient>
+                  <linearGradient id="pulse-sun" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#f6b761"/><stop offset="1" stop-color="#e5675c"/>
+                  </linearGradient>
+                  <pattern id="pulse-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+                    <path d="M32 0H0v32" fill="none" stroke="#7b4b3a" stroke-opacity=".09"/>
+                  </pattern>
+                  <filter id="pulse-blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="18"/></filter>
+                </defs>
+                <rect width="640" height="480" fill="url(#pulse-bg)"/>
+                <rect width="640" height="480" fill="url(#pulse-grid)"/>
+                <circle cx="540" cy="70" r="150" fill="url(#pulse-sun)" opacity=".8" filter="url(#pulse-blur)"/>
+                <circle cx="540" cy="70" r="58" fill="url(#pulse-sun)"/>
+                <path d="M0 410c96-74 188-70 300-18 102 48 200 40 340-46v134H0Z" fill="#e9c3a6" opacity=".7"/>
+                <g font-family="Manrope, sans-serif">
+                  <rect x="56" y="48" width="166" height="36" rx="18" fill="#fffaf4" stroke="#2a1a24" stroke-opacity=".1"/>
+                  <circle cx="76" cy="66" r="4" fill="#d95d63"/>
+                  <text x="88" y="70" fill="#2a1a24" font-size="12" font-weight="800" letter-spacing=".1em">PULSE / API SUITE</text>
+
+                  <path d="M188 150C240 168 260 200 286 224" fill="none" stroke="#a45a4b" stroke-width="1.6" stroke-dasharray="4 6"/>
+                  <path d="M452 148c-38 22-64 46-88 72" fill="none" stroke="#a45a4b" stroke-width="1.6" stroke-dasharray="4 6"/>
+                  <path d="M190 338c44-16 66-42 92-62" fill="none" stroke="#a45a4b" stroke-width="1.6" stroke-dasharray="4 6"/>
+                  <path d="M448 340c-38-16-64-42-88-64" fill="none" stroke="#a45a4b" stroke-width="1.6" stroke-dasharray="4 6"/>
+
+                  <g>
+                    <rect x="56" y="112" width="132" height="58" rx="14" fill="#fffaf4" stroke="#2a1a24" stroke-opacity=".1"/>
+                    <text x="72" y="137" fill="#c2553f" font-size="9" font-weight="800" letter-spacing=".1em">GET</text>
+                    <text x="72" y="155" fill="#2a1a24" font-size="12" font-weight="700">/tests</text>
+                  </g>
+                  <g>
+                    <rect x="452" y="108" width="132" height="58" rx="14" fill="#fffaf4" stroke="#2a1a24" stroke-opacity=".1"/>
+                    <text x="468" y="133" fill="#5c8f58" font-size="9" font-weight="800" letter-spacing=".1em">POST</text>
+                    <text x="468" y="151" fill="#2a1a24" font-size="12" font-weight="700">/runs</text>
+                  </g>
+                  <g>
+                    <rect x="58" y="306" width="132" height="58" rx="14" fill="#fffaf4" stroke="#2a1a24" stroke-opacity=".1"/>
+                    <text x="74" y="331" fill="#b06a2f" font-size="9" font-weight="800" letter-spacing=".1em">PUT</text>
+                    <text x="74" y="349" fill="#2a1a24" font-size="12" font-weight="700">/suites</text>
+                  </g>
+                  <g>
+                    <rect x="450" y="308" width="132" height="58" rx="14" fill="#fffaf4" stroke="#2a1a24" stroke-opacity=".1"/>
+                    <text x="466" y="333" fill="#c2553f" font-size="9" font-weight="800" letter-spacing=".1em">GET</text>
+                    <text x="466" y="351" fill="#2a1a24" font-size="12" font-weight="700">/report</text>
+                  </g>
+
+                  <circle cx="320" cy="240" r="86" fill="#e9b08d" opacity=".25"/>
+                  <circle cx="320" cy="240" r="66" fill="#2a1a24"/>
+                  <circle cx="320" cy="240" r="75" fill="none" stroke="#2a1a24" stroke-opacity=".16" stroke-dasharray="3 7"/>
+                  <path d="M292 240h11l7-16 11 34 9-24 6 6h12" fill="none" stroke="#f6b761" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                  <text x="320" y="274" fill="#fdf4ea" font-size="10" font-weight="700" letter-spacing=".16em" text-anchor="middle">API HEALTHY</text>
+                  <rect x="390" y="376" width="186" height="64" rx="14" fill="#fffaf4" stroke="#2a1a24" stroke-opacity=".1"/>
+                  <circle cx="414" cy="408" r="10" fill="#e8f1e4"/>
+                  <path d="m409 408 3.5 3.5 6-7" fill="none" stroke="#5c8f58" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                  <text x="434" y="404" fill="#2a1a24" font-size="12" font-weight="800">All checks green</text>
+                  <text x="434" y="420" fill="#7a646d" font-size="10">99.9% pass rate</text>
+                </g>
+              </svg>
+              <span class="project-view">View case study
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </button>
+            <div class="project-info">
+              <div><h3>Pulse</h3><p>API-first automation for a fast-moving automotive program.</p></div>
+              <div class="project-meta"><span>Automation · API</span><span>Automotive</span></div>
+            </div>
+          </article>
+
+          <article class="project" data-category="leadership" data-reveal>
+            <button class="project-media" type="button" data-project-open="ledger" aria-haspopup="dialog" aria-label="View Ledger case study">
+              <svg viewBox="0 0 640 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <defs>
+                  <linearGradient id="ledger-bg" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#f4e7d8"/><stop offset="1" stop-color="#e9d3bf"/>
+                  </linearGradient>
+                  <linearGradient id="ledger-area" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#f2a13c" stop-opacity=".35"/><stop offset="1" stop-color="#f2a13c" stop-opacity="0"/>
+                  </linearGradient>
+                  <linearGradient id="ledger-line" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0" stop-color="#e76f63"/><stop offset=".55" stop-color="#f2a13c"/><stop offset="1" stop-color="#ffd18b"/>
+                  </linearGradient>
+                  <filter id="ledger-blur" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="26"/></filter>
+                  <pattern id="ledger-grid" width="28" height="28" patternUnits="userSpaceOnUse">
+                    <circle cx="1.5" cy="1.5" r="1" fill="#7b4b3a" opacity=".16"/>
+                  </pattern>
+                </defs>
+                <rect width="640" height="480" fill="url(#ledger-bg)"/>
+                <rect width="640" height="480" fill="url(#ledger-grid)"/>
+                <circle cx="120" cy="58" r="120" fill="#e5675c" opacity=".3" filter="url(#ledger-blur)"/>
+                <circle cx="560" cy="420" r="130" fill="#f2a13c" opacity=".35" filter="url(#ledger-blur)"/>
+                <g font-family="Manrope, sans-serif">
+                  <rect x="68" y="88" width="504" height="304" rx="24" fill="#2b1a2b"/>
+                  <text x="96" y="126" fill="#f2a13c" font-size="10" font-weight="800" letter-spacing=".16em">LEDGER / QUALITY OPS</text>
+                  <text x="96" y="154" fill="#f8ede3" font-size="20" font-weight="700" font-family="Fraunces, serif">Release readiness</text>
+                  <rect x="464" y="118" width="80" height="28" rx="14" fill="#9ed49a" fill-opacity=".12" stroke="#9ed49a" stroke-opacity=".3"/>
+                  <circle cx="480" cy="132" r="3.5" fill="#9ed49a"/>
+                  <text x="490" y="136" fill="#a9dca5" font-size="10" font-weight="700">On track</text>
+
+                  <g stroke="#ffffff" stroke-opacity=".07">
+                    <path d="M96 220h448M96 260h448M96 300h448M96 340h448"/>
+                  </g>
+                  <path d="M96 330c38-2 52-44 88-40s55 32 88 22 47-56 84-62 56 24 92 12 60-34 96-28v86H96Z" fill="url(#ledger-area)"/>
+                  <path d="M96 330c38-2 52-44 88-40s55 32 88 22 47-56 84-62 56 24 92 12 60-34 96-28" fill="none" stroke="url(#ledger-line)" stroke-width="3" stroke-linecap="round"/>
+                  <circle cx="368" cy="250" r="5" fill="#ffd18b" stroke="#2b1a2b" stroke-width="2"/>
+                  <rect x="336" y="208" width="68" height="24" rx="8" fill="#1e1320" stroke="#ffffff" stroke-opacity=".12"/>
+                  <text x="370" y="224" fill="#ffd18b" font-size="9.5" font-weight="700" text-anchor="middle">94% pass</text>
+
+                  <text x="96" y="368" fill="#b9a3ae" font-size="10">Coverage</text>
+                  <text x="96" y="384" fill="#f8ede3" font-size="12" font-weight="700">94%</text>
+                  <text x="206" y="368" fill="#b9a3ae" font-size="10">Open risks</text>
+                  <text x="206" y="384" fill="#f8ede3" font-size="12" font-weight="700">0</text>
+                  <text x="316" y="368" fill="#b9a3ae" font-size="10">Next release</text>
+                  <text x="316" y="384" fill="#f8ede3" font-size="12" font-weight="700">4 days</text>
+
+                  <rect x="414" y="348" width="130" height="62" rx="14" fill="#fffaf4"/>
+                  <text x="430" y="368" fill="#7a646d" font-size="8.5" font-weight="800" letter-spacing=".1em">THE SQUAD</text>
+                  <g>
+                    <circle cx="436" cy="388" r="10" fill="#e76f63"/><text x="436" y="392" fill="#fff" font-size="8" font-weight="700" text-anchor="middle">R</text>
+                    <circle cx="452" cy="388" r="10" fill="#f2a13c" stroke="#fffaf4" stroke-width="2"/><text x="452" y="392" fill="#fff" font-size="8" font-weight="700" text-anchor="middle">A</text>
+                    <circle cx="468" cy="388" r="10" fill="#7b4b8c" stroke="#fffaf4" stroke-width="2"/><text x="468" y="392" fill="#fff" font-size="8" font-weight="700" text-anchor="middle">S</text>
+                    <circle cx="484" cy="388" r="10" fill="#c2553f" stroke="#fffaf4" stroke-width="2"/><text x="484" y="392" fill="#fff" font-size="8" font-weight="700" text-anchor="middle">N</text>
+                    <circle cx="500" cy="388" r="10" fill="#9ed49a" stroke="#fffaf4" stroke-width="2"/><text x="500" y="392" fill="#243022" font-size="8" font-weight="700" text-anchor="middle">+2</text>
+                  </g>
+                </g>
+                <rect x="446" y="52" width="130" height="64" rx="16" fill="#fffaf4" stroke="#2a1a24" stroke-opacity=".08"/>
+                <circle cx="470" cy="84" r="11" fill="#e8f1e4"/>
+                <path d="m465 84 4 4 7-8" fill="none" stroke="#5c8f58" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <text x="490" y="80" fill="#2a1a24" font-size="11" font-weight="800">CI green</text>
+                <text x="490" y="96" fill="#7a646d" font-size="9.5">all pipelines</text>
+              </svg>
+              <span class="project-view">View case study
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </button>
+            <div class="project-info">
+              <div><h3>Ledger</h3><p>Leading a six-person quality squad for a banking platform.</p></div>
+              <div class="project-meta"><span>Leadership · Banking</span><span>SEI program</span></div>
+            </div>
+          </article>
+
+          <article class="project" data-category="ai" data-reveal style="--delay: 80ms">
+            <button class="project-media" type="button" data-project-open="compass" aria-haspopup="dialog" aria-label="View Compass case study">
+              <svg viewBox="0 0 640 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <defs>
+                  <linearGradient id="compass-bg" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#1b1224"/><stop offset=".6" stop-color="#2d1a36"/><stop offset="1" stop-color="#4a233f"/>
+                  </linearGradient>
+                  <linearGradient id="compass-star" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#ffe0a6"/><stop offset=".5" stop-color="#f2a13c"/><stop offset="1" stop-color="#e76f63"/>
+                  </linearGradient>
+                  <radialGradient id="compass-glow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0" stop-color="#f2a13c" stop-opacity=".5"/><stop offset="1" stop-color="#f2a13c" stop-opacity="0"/>
+                  </radialGradient>
+                  <pattern id="compass-stars" width="46" height="46" patternUnits="userSpaceOnUse">
+                    <circle cx="4" cy="8" r="1" fill="#ffe6c4" opacity=".35"/>
+                    <circle cx="32" cy="28" r=".8" fill="#ffe6c4" opacity=".25"/>
+                  </pattern>
+                </defs>
+                <rect width="640" height="480" fill="url(#compass-bg)"/>
+                <rect width="640" height="480" fill="url(#compass-stars)"/>
+                <circle cx="320" cy="222" r="200" fill="url(#compass-glow)"/>
+                <g font-family="Manrope, sans-serif">
+                  <rect x="56" y="48" width="132" height="34" rx="17" fill="#ffffff" opacity=".07"/>
+                  <rect x="56" y="48" width="132" height="34" rx="17" fill="none" stroke="#ffffff" stroke-opacity=".14"/>
+                  <circle cx="74" cy="65" r="4" fill="#f2a13c"/>
+                  <text x="86" y="69" fill="#f6e7dc" font-size="11" font-weight="800" letter-spacing=".1em">COMPASS / AI LAB</text>
+
+                  <ellipse cx="320" cy="222" rx="186" ry="78" fill="none" stroke="#ffd18b" stroke-opacity=".2" stroke-dasharray="3 8" transform="rotate(-16 320 222)"/>
+                  <ellipse cx="320" cy="222" rx="156" ry="66" fill="none" stroke="#f6e7dc" stroke-opacity=".12" transform="rotate(36 320 222)"/>
+
+                  <path d="M320 112c7 74 22 89 96 96-74 7-89 22-96 96-7-74-22-89-96-96 74-7 89-22 96-96Z" fill="url(#compass-star)"/>
+                  <path d="M320 150c3 37 11 44 48 48-37 3-44 11-48 48-3-37-11-44-48-48 37-3 44-11 48-48Z" fill="#fff7e6" opacity=".38"/>
+
+                  <g>
+                    <circle cx="166" cy="168" r="4.5" fill="#ffd18b"/>
+                    <rect x="113" y="128" width="102" height="28" rx="14" fill="#1b1224" stroke="#ffffff" stroke-opacity=".14"/>
+                    <text x="164" y="146" fill="#f6e7dc" font-size="10" font-weight="600" text-anchor="middle">test design</text>
+                  </g>
+                  <g>
+                    <circle cx="486" cy="154" r="4.5" fill="#f2a13c"/>
+                    <rect x="432" y="176" width="104" height="28" rx="14" fill="#1b1224" stroke="#ffffff" stroke-opacity=".14"/>
+                    <text x="484" y="194" fill="#f6e7dc" font-size="10" font-weight="600" text-anchor="middle">requirements</text>
+                  </g>
+                  <g>
+                    <circle cx="500" cy="300" r="4.5" fill="#e76f63"/>
+                    <rect x="424" y="316" width="118" height="28" rx="14" fill="#1b1224" stroke="#ffffff" stroke-opacity=".14"/>
+                    <text x="483" y="334" fill="#f6e7dc" font-size="10" font-weight="600" text-anchor="middle">prompt patterns</text>
+                  </g>
+
+                  <rect x="148" y="362" width="344" height="76" rx="18" fill="#ffffff" opacity=".065"/>
+                  <rect x="148" y="362" width="344" height="76" rx="18" fill="none" stroke="#ffffff" stroke-opacity=".14"/>
+                  <text x="170" y="388" fill="#f2a13c" font-size="9" font-weight="800" letter-spacing=".15em">CLAUDE ARCHITECT TRACK</text>
+                  <text x="170" y="409" fill="#f8ede3" font-size="13" font-weight="700">Foundations → Professional</text>
+                  <text x="170" y="425" fill="#c3adb8" font-size="10">learning in public · in progress</text>
+                  <circle cx="444" cy="400" r="16" fill="#f2a13c" opacity=".16"/>
+                  <path d="M436 400h16M444 392v16" stroke="#ffd18b" stroke-width="1.6" stroke-linecap="round"/>
+                </g>
+              </svg>
+              <span class="project-view">View case study
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </button>
+            <div class="project-info">
+              <div><h3>Compass</h3><p>Exploring how AI can make quality engineering sharper.</p></div>
+              <div class="project-meta"><span>AI · Exploration</span><span>In progress</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section band" id="experience" aria-labelledby="experience-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="section-kicker"><span>04</span> Experience</p>
+          <h2 class="section-title" id="experience-title">A dozen years of shipping <em>confidence</em> — one release at a time.</h2>
+        </div>
+
+        <div class="experience-grid">
+          <ol class="timeline">
+            <li class="timeline-item" data-reveal>
+              <p class="timeline-date">2022 — Present</p>
+              <div class="timeline-role"><h3>Senior Test Engineer</h3><span class="timeline-badge">Current</span></div>
+              <p class="timeline-company">GlobalLogic · Greater Noida, India</p>
+              <p>Consultant automation lead on a US industrial and automotive program, guiding a four-person team through a fast-moving enterprise delivery with high visibility.</p>
+              <ul class="timeline-wins">
+                <li>Shaped automation strategy and standards for scalability and maintainability.</li>
+                <li>Improved execution efficiency across cross-functional release cycles.</li>
+              </ul>
+            </li>
+
+            <li class="timeline-item" data-reveal style="--delay: 80ms">
+              <p class="timeline-date">2021 — 2022</p>
+              <div class="timeline-role"><h3>Senior Test Engineer</h3></div>
+              <p class="timeline-company">Coforge · Greater Noida, India</p>
+              <p>Led a six-person automation team on the SEI banking &amp; finance program, defining the strategy, framework standards and CI/CD practices that kept delivery predictable.</p>
+              <ul class="timeline-wins">
+                <li>Built Python &amp; FastAPI automation solutions for complex financial workflows.</li>
+                <li>Owned hiring, onboarding and mentoring for the QA competency.</li>
+              </ul>
+            </li>
+
+            <li class="timeline-item" data-reveal>
+              <p class="timeline-date">2015 — 2021</p>
+              <div class="timeline-role"><h3>Senior Test Analyst</h3></div>
+              <p class="timeline-company">Bravura Solutions · Gurugram, India</p>
+              <p>Grew from automation tester to team lead across superannuation and pension products, automating end-to-end product lifecycles for an Australia-based banking platform.</p>
+              <ul class="timeline-wins">
+                <li>Led a four-person automation team on a major AU delivery.</li>
+                <li>Mentored new joiners and maintained business-critical automation scenarios.</li>
+              </ul>
+            </li>
+
+            <li class="timeline-item" data-reveal style="--delay: 80ms">
+              <p class="timeline-date">2012 — 2015</p>
+              <div class="timeline-role"><h3>Project Engineer</h3></div>
+              <p class="timeline-company">Wipro Technologies · Greater Noida, India</p>
+              <p>Started in energy &amp; utilities on an Agile delivery team, developing test scenarios and learning how quality really works under changing requirements.</p>
+              <ul class="timeline-wins">
+                <li>Earned a company feather-in-the-cap for a smoke-test automation POC.</li>
+                <li>Recognised with the Topper's Award in the training batch.</li>
+              </ul>
+            </li>
+          </ol>
+
+          <aside class="experience-aside" aria-label="Career highlights">
+            <div class="aside-card" data-reveal>
+              <p class="aside-kicker">The short version</p>
+              <h3>Quality leader. Automation builder. Teammate.</h3>
+              <p>12+ years across manual and automated testing, with a track record of building teams, frameworks and the trust that keeps releases moving.</p>
+              <a class="button button--ghost button--full" href="mailto:roshan.rv27@gmail.com?subject=R%C3%A9sum%C3%A9%20request%20%E2%80%94%20Ravi%20Roshan">Request my résumé</a>
+            </div>
+            <div class="aside-card aside-card--muted" data-reveal style="--delay: 100ms">
+              <h4>Certifications &amp; signals</h4>
+              <ul class="recognition">
+                <li><span>Certified</span>Google Cloud ACE · ISTQB Foundation</li>
+                <li><span>Awarded</span>Wipro Topper's Award · 2× Bravo Awards</li>
+                <li><span>Ranked</span>National Cyber Olympiad — State Rank 3, AIR 31</li>
+                <li><span>Learning</span>Claude Certified Architect — Foundations &amp; Professional</li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--contact" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="contact-panel" data-reveal>
+          <div class="contact-copy">
+            <p class="section-kicker section-kicker--light"><span>05</span> Contact</p>
+            <h2 id="contact-title">Let's make quality your <em>quiet advantage.</em></h2>
+            <p class="contact-lede">I'm open to conversations about automation strategy, QA leadership and AI-forward quality engineering. If you're rethinking how your team ships, I'd love to hear about it.</p>
+            <a class="contact-email" href="mailto:roshan.rv27@gmail.com">roshan.rv27@gmail.com
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <ul class="social-list" aria-label="Social links">
+              <li><a href="https://github.com/roshrv27" target="_blank" rel="noreferrer noopener">GitHub</a></li>
+              <li><a href="mailto:roshan.rv27@gmail.com?subject=R%C3%A9sum%C3%A9%20request%20%E2%80%94%20Ravi%20Roshan">Résumé on request</a></li>
+            </ul>
+          </div>
+
+          <form class="contact-form" data-contact-form>
+            <div class="field">
+              <label for="name">Your name</label>
+              <input id="name" name="name" type="text" autocomplete="name" placeholder="Your name" required>
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required>
+            </div>
+            <div class="field">
+              <label for="message">A little about the work</label>
+              <textarea id="message" name="message" rows="4" placeholder="The team, the problem, and what you'd love to improve…" required></textarea>
+            </div>
+            <button class="button button--sunset" type="submit">Send a note
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <p class="form-status" data-form-status role="status"></p>
+            <p class="form-note">This opens your email app with the note ready to send — no data is stored here.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#home" title="Back to top">
+          <span class="brand-mark" aria-hidden="true">RR</span>
+          <span class="brand-name">ravi roshan<span class="brand-dot">.</span></span>
+        </a>
+        <p>Senior test engineer building reliable releases, stronger QA teams and AI-forward automation.</p>
+      </div>
+      <nav aria-label="Footer">
+        <p class="footer-heading">Explore</p>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div>
+        <p class="footer-heading">Elsewhere</p>
+        <ul>
+          <li><a href="https://github.com/roshrv27" target="_blank" rel="noreferrer noopener">GitHub ↗</a></li>
+          <li><a href="mailto:roshan.rv27@gmail.com">Email</a></li>
+          <li><a href="mailto:roshan.rv27@gmail.com?subject=R%C3%A9sum%C3%A9%20request%20%E2%80%94%20Ravi%20Roshan">Résumé request</a></li>
+        </ul>
+      </div>
+      <div class="footer-cta">
+        <p class="footer-heading">Say hello</p>
+        <a class="footer-mail" href="mailto:roshan.rv27@gmail.com">roshan.rv27@gmail.com</a>
+        <p class="footer-status"><span class="status-dot" aria-hidden="true"></span> Open to AI-forward conversations</p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© <span data-year>2026</span> Ravi Roshan. All rights reserved.</p>
+      <p>Built with a sunset palette &amp; a quality-first mindset.</p>
+      <a class="back-top" href="#home">Back to top
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13.5v-11M3.5 7 8 2.5 12.5 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </footer>
+
+  <dialog class="project-dialog" data-project-dialog aria-labelledby="dialog-title">
+    <div class="dialog-art" data-dialog-art aria-hidden="true">
+      <span data-dialog-initial>R</span>
+    </div>
+    <button class="dialog-close" type="button" data-dialog-close aria-label="Close project details">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+    <div class="dialog-body">
+      <p class="dialog-kicker" data-dialog-kicker></p>
+      <h2 id="dialog-title" data-dialog-title>Project details</h2>
+      <p class="dialog-tagline" data-dialog-tagline></p>
+      <p class="dialog-description" data-dialog-description></p>
+      <dl class="dialog-facts">
+        <div><dt>Role</dt><dd data-dialog-role></dd></div>
+        <div><dt>Context</dt><dd data-dialog-context></dd></div>
+        <div><dt>Stack</dt><dd data-dialog-stack></dd></div>
+      </dl>
+      <ul class="dialog-highlights" data-dialog-highlights></ul>
+      <div class="dialog-actions">
+        <a class="button" href="#contact" data-dialog-contact>Discuss something similar
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <button class="text-link dialog-dismiss" type="button" data-dialog-close>Close</button>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
