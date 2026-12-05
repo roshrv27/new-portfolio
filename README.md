@@ -1,5 +1,7 @@
 # Ravi Roshan — Portfolio
 
+**Live:** https://raviroshan.pages.dev
+
 Personal portfolio for Ravi Roshan, Senior Test Engineer & Automation Lead.
 
 A hand-built static site with no framework, build step, or external assets beyond Google Fonts.
@@ -21,9 +23,12 @@ Open `http://localhost:8000`.
 
 ## Deploy
 
-Any static host works. For Cloudflare Pages:
+The site is live on Cloudflare Pages at **https://raviroshan.pages.dev**.
 
-- Framework preset: **None**
-- Build command: none
-- Build output directory: `/`
+- Project name: `raviroshan`
 - Production branch: `main`
+- Framework preset: **None**
+- Build command: `exit 0`
+- Build output directory: `/`
+
+If the project is connected to GitHub, every push to `main` redeploys automatically.
