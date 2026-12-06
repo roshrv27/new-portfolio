@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found — Ravi Roshan</title>
+  <meta name="description" content="The page you were looking for could not be found. Head back to Ravi Roshan's portfolio.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#fdf7ef">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var theme = "light";
+      try {
+        var stored = localStorage.getItem("portfolio-theme");
+        if (stored === "light" || stored === "dark") theme = stored;
+        else if (window.matchMedia("(prefers-color-scheme: dark)").matches) theme = "dark";
+      } catch (error) {}
+      root.setAttribute("data-theme", theme);
+      root.classList.add("js");
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Manrope:wght@400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="container not-found">
+    <p class="section-kicker"><span>404</span> Not found</p>
+    <h1 class="section-title">This page slipped through the <em>cracks.</em></h1>
+    <p class="not-found-text">The link may be old, or the page may have moved. Let's get you back to something useful.</p>
+    <div class="hero-actions">
+      <a class="button" href="/">Back to home</a>
+      <a class="button button--ghost" href="/#contact">Get in touch</a>
+    </div>
+  </main>
+</body>
+</html>

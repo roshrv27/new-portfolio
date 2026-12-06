@@ -21,6 +21,9 @@ Open `http://localhost:8000`.
 - `script.js` — theme persistence, mobile navigation, clock, filters, dialogs, and contact form
 - `portrait.jpg` — portrait image (currently a sunset monogram placeholder)
 - `favicon.svg` — site icon
+- `404.html` — custom not-found page
+- `robots.txt` — crawler rules and sitemap reference
+- `sitemap.xml` — single-page sitemap
 
 ## Portrait
 
