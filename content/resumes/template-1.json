@@ -16,6 +16,19 @@
     "portfolioUrl": "https://roshrv.pages.dev/",
     "showLinkUrls": false
   },
+  "theme": {
+    "preset": "classic-blue",
+    "sidebarColor": "#DBE6F2",
+    "headingColor": "#14598A",
+    "nameFont": "bebas",
+    "headingFont": "carlito",
+    "bodyFont": "carlito",
+    "nameSize": 38,
+    "titleSize": 14.5,
+    "headingSize": 12.5,
+    "bodySize": 10.2,
+    "detailSize": 9.2
+  },
   "labels": {
     "education": "EDUCATION",
     "technicalSkills": "TECHNICAL SKILLS",

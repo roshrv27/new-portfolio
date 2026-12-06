@@ -47,9 +47,48 @@ const FONT_FILES = {
   bold: "Carlito-Bold.ttf",
   italic: "Carlito-Italic.ttf",
   boldItalic: "Carlito-BoldItalic.ttf",
+  serifRegular: "PT_Serif-Web-Regular.ttf",
+  serifBold: "PT_Serif-Web-Bold.ttf",
+  serifItalic: "PT_Serif-Web-Italic.ttf",
+  serifBoldItalic: "PT_Serif-Web-BoldItalic.ttf",
+  oswaldBold: "Oswald-Bold.ttf",
   display: "BebasNeue-Regular.ttf",
   emoji: "NotoEmoji.ttf"
 };
+
+const THEME_PRESETS = {
+  "classic-blue": { sidebar: "#DBE6F2", heading: "#14598A" },
+  "neon-green": { sidebar: "#D9FFD6", heading: "#0B6B24" },
+  teal: { sidebar: "#D9F1EE", heading: "#0E6666" },
+  lavender: { sidebar: "#E9E4F8", heading: "#5B3A8E" },
+  slate: { sidebar: "#E4E8EE", heading: "#344054" },
+  sand: { sidebar: "#F8EAD3", heading: "#8A5A12" }
+};
+
+const isHexColor = (value) => /^#[0-9a-fA-F]{6}$/.test(String(value || "").trim());
+
+const getPalette = (resume) => {
+  const theme = resume.theme || {};
+  if (theme.preset === "custom" && isHexColor(theme.sidebarColor) && isHexColor(theme.headingColor)) {
+    return { sidebar: String(theme.sidebarColor).trim(), heading: String(theme.headingColor).trim() };
+  }
+  return THEME_PRESETS[theme.preset] || THEME_PRESETS["classic-blue"];
+};
+
+const themeNumber = (resume, key, fallback, min, max) => {
+  const value = Number(resume.theme?.[key]);
+  return Number.isFinite(value) && value > 0 ? Math.min(max, Math.max(min, value)) : fallback;
+};
+
+const themeFonts = (resume) => ({
+  body: resume.theme?.bodyFont === "serif" ? "serif" : "carlito",
+  heading:
+    resume.theme?.headingFont === "oswald"
+      ? "oswald"
+      : resume.theme?.headingFont === "serif"
+        ? "serif"
+        : "carlito"
+});
 
 const requireField = (value, label) => {
   if (value === undefined || value === null || String(value).trim() === "") {
@@ -150,9 +189,17 @@ const loadFonts = async (doc, root) => {
   return fonts;
 };
 
-const fontForSegment = (fonts, segment) => {
+const fontForSegment = (fonts, segment, familyOverride) => {
   if (segment.emoji) return fonts.emoji;
   if (segment.font) return fonts[segment.font];
+  const family = familyOverride || segment.fontFamily || "carlito";
+  if (family === "serif") {
+    if (segment.bold && segment.italic) return fonts.serifBoldItalic;
+    if (segment.bold) return fonts.serifBold;
+    if (segment.italic) return fonts.serifItalic;
+    return fonts.serifRegular;
+  }
+  if (family === "oswald" && segment.bold) return fonts.oswaldBold;
   if (segment.bold && segment.italic) return fonts.boldItalic;
   if (segment.bold) return fonts.bold;
   if (segment.italic) return fonts.italic;
@@ -291,6 +338,7 @@ const textItem = (
     bulletFont = "regular",
     xOffset = 0,
     alignName = false,
+    fontFamily = null,
     color = COLORS.body,
     spaceBefore = 0,
     spaceAfter = 0,
@@ -298,6 +346,11 @@ const textItem = (
   } = {}
 ) => {
   const segments = Array.isArray(textOrSegments) ? textOrSegments : parseMarkup(textOrSegments);
+  if (fontFamily) {
+    for (const segment of segments) {
+      if (!segment.fontFamily) segment.fontFamily = fontFamily;
+    }
+  }
   return {
     kind: "text",
     segments,
@@ -308,6 +361,7 @@ const textItem = (
     bulletFont,
     xOffset,
     alignName,
+    fontFamily,
     color,
     spaceBefore,
     spaceAfter,
@@ -320,12 +374,13 @@ const textItem = (
 // target column is known. `prepareItem` performs that wrapping.
 const prepareItem = (fonts, item, columnWidth) => {
   if (item.kind === "name") {
-    let size = 38;
-    while (size > 18 && fonts.display.widthOfTextAtSize(item.text, size) > NAME_BOX.width) {
+    const nameFont = fonts[item.fontKey || "display"] || fonts.display;
+    let size = item.baseSize || 38;
+    while (size > 18 && nameFont.widthOfTextAtSize(item.text, size) > NAME_BOX.width) {
       size -= 0.5;
     }
     item.displaySize = size;
-    item.lines = [[{ segment: { font: "display" }, text: item.text, width: fonts.display.widthOfTextAtSize(item.text, size), size }]];
+    item.lines = [[{ segment: { font: item.fontKey || "display" }, text: item.text, width: nameFont.widthOfTextAtSize(item.text, size), size }]];
     item.lines = item.lines.map((pieces) => ({ pieces, height: size * 1.05, maxSize: size }));
     item.height = item.lines[0].height + item.spaceAfter;
     return item;
@@ -457,9 +512,9 @@ const drawColumn = (doc, page, fonts, entries, column, links, icons) => {
       page.drawText(item.text, {
         x: NAME_BOX.x,
         y: PAGE_HEIGHT - baselineTop,
-        font: fonts.display,
+        font: fonts[item.fontKey || "display"] || fonts.display,
         size: item.displaySize,
-        color: COLORS.heading
+        color: item.color || COLORS.heading
       });
       y += line.height + (item.spaceAfter || 0);
       continue;
@@ -577,18 +632,23 @@ const drawColumn = (doc, page, fonts, entries, column, links, icons) => {
   }
 };
 
-const heading = (fonts, label, { icon = null, rightColumn = false } = {}) => {
+const heading = (
+  fonts,
+  label,
+  { icon = null, rightColumn = false, color = COLORS.heading, size = 12.5, fontFamily = null } = {}
+) => {
   return textItem(
     fonts,
-    [{ text: label, bold: true, color: COLORS.heading }],
+    [{ text: label, bold: true, color }],
     {
-      size: 12.5,
+      size,
       leading: 1.2,
       indent: icon ? 16 : 0,
       bulletText: icon,
       bulletFont: icon ? "emoji" : "regular",
-      bulletColor: COLORS.heading,
-      color: COLORS.heading,
+      bulletColor: color,
+      color,
+      fontFamily,
       alignName: !rightColumn,
       spaceBefore: rightColumn ? 0 : 10,
       spaceAfter: 10,
@@ -597,12 +657,17 @@ const heading = (fonts, label, { icon = null, rightColumn = false } = {}) => {
   );
 };
 
-const bullet = (fonts, text, { spaceAfter = 4, leading = 1.3, xOffset = 0 } = {}) =>
+const bullet = (
+  fonts,
+  text,
+  { spaceAfter = 4, leading = 1.3, xOffset = 0, size = 10.2, fontFamily = null } = {}
+) =>
   textItem(fonts, text, {
-    size: 10.2,
+    size,
     leading,
     indent: 10,
     xOffset,
+    fontFamily,
     bulletText: "•",
     bulletFont: "regular",
     spaceAfter
@@ -611,21 +676,37 @@ const bullet = (fonts, text, { spaceAfter = 4, leading = 1.3, xOffset = 0 } = {}
 const buildLeftItems = (fonts, resume) => {
   const items = [];
   const { header, labels } = resume;
+  const palette = getPalette(resume);
+  const headingRgb = hex(palette.heading);
+  const fontsChoice = themeFonts(resume);
+  const bodySize = themeNumber(resume, "bodySize", 10.2, 8, 14);
+  const detailSize = themeNumber(resume, "detailSize", 9.2, 7, 12);
+  const headingSize = themeNumber(resume, "headingSize", 12.5, 9, 20);
+  const titleSize = themeNumber(resume, "titleSize", 14.5, 10, 24);
 
-  items.push({ kind: "name", text: header.name, spaceAfter: 4 });
+  items.push({
+    kind: "name",
+    text: header.name,
+    spaceAfter: 4,
+    color: headingRgb,
+    fontKey: resume.theme?.nameFont === "oswald" ? "oswaldBold" : "display",
+    baseSize: themeNumber(resume, "nameSize", 38, 18, 64)
+  });
   const titleItem = textItem(fonts, header.title, {
-    size: 14.5,
+    size: titleSize,
     leading: 1.18,
     spaceAfter: 14,
-    alignName: true
+    alignName: true,
+    fontFamily: fontsChoice.body
   });
   items.push(titleItem);
 
   const contact = (icon, segments, spaceAfter = 12) =>
     textItem(fonts, segments, {
-      size: 10.5,
+      size: bodySize + 0.3,
       leading: 1.25,
       indent: 16,
+      fontFamily: fontsChoice.body,
       bulletText: icon,
       bulletFont: "emoji",
       spaceAfter
@@ -636,39 +717,70 @@ const buildLeftItems = (fonts, resume) => {
   items.push(
     contact(
       "✉",
-      [{ text: header.email, color: COLORS.link, underline: true, link: `mailto:${header.email}` }],
+      [{ text: header.email, color: headingRgb, underline: true, link: `mailto:${header.email}` }],
       20
     )
   );
 
-  items.push(heading(fonts, labels.education, { icon: "📚" }));
+  items.push(
+    heading(fonts, labels.education, {
+      icon: "📚",
+      color: headingRgb,
+      size: headingSize,
+      fontFamily: fontsChoice.heading
+    })
+  );
   resume.education.forEach((entry, index) => {
     const segments = parseMarkup(entry.heading, { bold: true });
     if (entry.institution) segments.push({ text: `, ${entry.institution}` });
-    items.push(textItem(fonts, segments, { size: 10.2, leading: 1.28, spaceAfter: 1 }));
+    items.push(
+      textItem(fonts, segments, { size: bodySize, leading: 1.28, spaceAfter: 1, fontFamily: fontsChoice.body })
+    );
     items.push(
       textItem(fonts, entry.detail, {
-        size: 9.2,
+        size: detailSize,
         leading: 1.25,
         color: COLORS.muted,
+        fontFamily: fontsChoice.body,
         spaceAfter: index === resume.education.length - 1 ? 16 : 11
       })
     );
   });
 
-  items.push(heading(fonts, labels.technicalSkills, { icon: "💻" }));
+  items.push(
+    heading(fonts, labels.technicalSkills, {
+      icon: "💻",
+      color: headingRgb,
+      size: headingSize,
+      fontFamily: fontsChoice.heading
+    })
+  );
   resume.technicalSkills.forEach((skill) =>
-    items.push(bullet(fonts, skill, { spaceAfter: 3.5, xOffset: 4 }))
+    items.push(bullet(fonts, skill, { spaceAfter: 3.5, xOffset: 4, size: bodySize, fontFamily: fontsChoice.body }))
   );
 
-  items.push(heading(fonts, labels.achievements, { icon: "🏆" }));
+  items.push(
+    heading(fonts, labels.achievements, {
+      icon: "🏆",
+      color: headingRgb,
+      size: headingSize,
+      fontFamily: fontsChoice.heading
+    })
+  );
   resume.achievements.forEach((item) =>
-    items.push(bullet(fonts, item, { spaceAfter: 5, xOffset: 4 }))
+    items.push(bullet(fonts, item, { spaceAfter: 5, xOffset: 4, size: bodySize, fontFamily: fontsChoice.body }))
   );
 
-  items.push(heading(fonts, labels.certifications, { icon: "🏅" }));
+  items.push(
+    heading(fonts, labels.certifications, {
+      icon: "🏅",
+      color: headingRgb,
+      size: headingSize,
+      fontFamily: fontsChoice.heading
+    })
+  );
   resume.certifications.forEach((item) =>
-    items.push(bullet(fonts, item, { spaceAfter: 5, xOffset: 4 }))
+    items.push(bullet(fonts, item, { spaceAfter: 5, xOffset: 4, size: bodySize, fontFamily: fontsChoice.body }))
   );
 
   return items;
@@ -677,24 +789,43 @@ const buildLeftItems = (fonts, resume) => {
 const buildRightItems = (fonts, resume) => {
   const items = [];
   const { header, labels } = resume;
+  const palette = getPalette(resume);
+  const headingRgb = hex(palette.heading);
+  const fontsChoice = themeFonts(resume);
+  const bodySize = themeNumber(resume, "bodySize", 10.2, 8, 14);
+  const headingSize = themeNumber(resume, "headingSize", 12.5, 9, 20);
+  const headingOpts = { rightColumn: true, color: headingRgb, size: headingSize, fontFamily: fontsChoice.heading };
 
-  items.push(heading(fonts, labels.summary, { rightColumn: true }));
-  items.push(textItem(fonts, resume.summary, { size: 10.2, leading: 1.5, spaceAfter: 12, keepWithNext: true }));
+  items.push(heading(fonts, labels.summary, headingOpts));
+  items.push(
+    textItem(fonts, resume.summary, {
+      size: bodySize,
+      leading: 1.5,
+      spaceAfter: 12,
+      keepWithNext: true,
+      fontFamily: fontsChoice.body
+    })
+  );
 
   const showUrls = header.showLinkUrls === true;
+  const normalizeLink = (value) => {
+    const trimmed = String(value).trim();
+    return /^(https?:\/\/|mailto:)/i.test(trimmed) ? trimmed : `https://${trimmed}`;
+  };
   const socialLine = (icon, platform, cleanLabel, url, spaceAfter) => {
-    const segments = [{ text: "\uE001", image: icon, link: url }];
+    const target = normalizeLink(url);
+    const segments = [{ text: "\uE001", image: icon, link: target }];
     if (showUrls) {
       segments.push(
-        { text: ` ${platform}: `, link: url },
-        { text: url, color: COLORS.link, underline: true, link: url }
+        { text: ` ${platform}: `, link: target },
+        { text: target, color: headingRgb, underline: true, link: target }
       );
     } else {
       const label =
         cleanLabel && String(cleanLabel).trim() ? String(cleanLabel).trim() : platform;
-      segments.push({ text: " ", link: url }, { text: label, link: url });
+      segments.push({ text: " ", link: target }, { text: label, link: target });
     }
-    return textItem(fonts, segments, { size: 10.8, leading: 1.3, spaceAfter });
+    return textItem(fonts, segments, { size: bodySize + 0.6, leading: 1.3, spaceAfter, fontFamily: fontsChoice.body });
   };
 
   const socialIntro =
@@ -702,7 +833,13 @@ const buildRightItems = (fonts, resume) => {
       ? String(header.socialIntro).trim()
       : "Connect with me on:";
   items.push(
-    textItem(fonts, socialIntro, { size: 10.8, leading: 1.3, spaceAfter: 4, keepWithNext: true })
+    textItem(fonts, socialIntro, {
+      size: bodySize + 0.6,
+      leading: 1.3,
+      spaceAfter: 4,
+      keepWithNext: true,
+      fontFamily: fontsChoice.body
+    })
   );
 
   const hasLinkedin = Boolean(header.linkedinUrl && String(header.linkedinUrl).trim());
@@ -719,12 +856,12 @@ const buildRightItems = (fonts, resume) => {
     items.push(socialLine("globe", "Portfolio", header.portfolioIntro, header.portfolioUrl, 16));
   }
 
-  items.push(heading(fonts, labels.highlights, { rightColumn: true }));
+  items.push(heading(fonts, labels.highlights, headingOpts));
   resume.highlights.forEach((item) =>
-    items.push(bullet(fonts, item, { spaceAfter: 10, leading: 1.55 }))
+    items.push(bullet(fonts, item, { spaceAfter: 10, leading: 1.55, size: bodySize, fontFamily: fontsChoice.body }))
   );
 
-  const experienceHeading = heading(fonts, labels.experience, { rightColumn: true });
+  const experienceHeading = heading(fonts, labels.experience, headingOpts);
   experienceHeading.pageBreakBefore = true;
   items.push(experienceHeading);
   resume.experience.forEach((entry, entryIndex) => {
@@ -738,20 +875,29 @@ const buildRightItems = (fonts, resume) => {
     segments.push({ text: entry.location });
     items.push(
       textItem(fonts, segments, {
-        size: 11.3,
+        size: bodySize + 1.1,
         leading: 1.28,
         spaceBefore: entryIndex === 0 ? 2 : 12,
         spaceAfter: 1,
-        keepWithNext: true
+        keepWithNext: true,
+        fontFamily: fontsChoice.body
       })
     );
-    items.push(textItem(fonts, `(${entry.dateRange})`, { size: 10.2, leading: 1.28, spaceAfter: 5 }));
+    items.push(
+      textItem(fonts, `(${entry.dateRange})`, {
+        size: bodySize,
+        leading: 1.28,
+        spaceAfter: 5,
+        fontFamily: fontsChoice.body
+      })
+    );
     entry.lines.forEach((line, lineIndex) => {
       items.push(
         textItem(fonts, line, {
-          size: 10.2,
+          size: bodySize,
           leading: 1.42,
-          spaceAfter: lineIndex === entry.lines.length - 1 ? 4 : 4
+          spaceAfter: lineIndex === entry.lines.length - 1 ? 4 : 4,
+          fontFamily: fontsChoice.body
         })
       );
     });
@@ -761,12 +907,20 @@ const buildRightItems = (fonts, resume) => {
 };
 
 const applyExtraSections = (fonts, resume, leftItems, rightItems) => {
+  const palette = getPalette(resume);
+  const headingRgb = hex(palette.heading);
+  const fontsChoice = themeFonts(resume);
+  const bodySize = themeNumber(resume, "bodySize", 10.2, 8, 14);
+  const headingSize = themeNumber(resume, "headingSize", 12.5, 9, 20);
   for (const section of resume.extraSections || []) {
     const target = section.column === "left" ? leftItems : rightItems;
     target.push(
       heading(fonts, String(section.title || "").toUpperCase(), {
-        icon: section.column === "left" ? null : null,
-        rightColumn: section.column !== "left"
+        icon: null,
+        rightColumn: section.column !== "left",
+        color: headingRgb,
+        size: headingSize,
+        fontFamily: fontsChoice.heading
       })
     );
     const leftDetailOffset = section.column === "left" ? 4 : 0;
@@ -774,14 +928,22 @@ const applyExtraSections = (fonts, resume, leftItems, rightItems) => {
       if (section.bodyType === "paragraphs") {
         target.push(
           textItem(fonts, itemText, {
-            size: 10.2,
+            size: bodySize,
             leading: 1.42,
             spaceAfter: 5,
-            xOffset: leftDetailOffset
+            xOffset: leftDetailOffset,
+            fontFamily: fontsChoice.body
           })
         );
       } else {
-        target.push(bullet(fonts, itemText, { spaceAfter: 4, xOffset: leftDetailOffset }));
+        target.push(
+          bullet(fonts, itemText, {
+            spaceAfter: 4,
+            xOffset: leftDetailOffset,
+            size: bodySize,
+            fontFamily: fontsChoice.body
+          })
+        );
       }
     }
   }
@@ -823,7 +985,7 @@ export const buildResumePdf = async ({ root, contentDir, distDir }) => {
       y: PAGE_HEIGHT - SIDEBAR.top - SIDEBAR.height,
       width: SIDEBAR.width,
       height: SIDEBAR.height,
-      color: COLORS.sidebar
+      color: hex(getPalette(resume).sidebar)
     });
     const links = [];
     drawColumn(doc, page, fonts, leftPages[index] || [], LEFT, links, icons);

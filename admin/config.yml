@@ -738,6 +738,125 @@ collections:
             required: false
             default: false
             hint: "Off (recommended): small icon + clickable text only, one line each. On: also print each web address on its line."
+      - name: theme
+        label: Theme and fonts
+        widget: object
+        hint: Colours, fonts and sizes for this template only. Classic Blue with the default sizes restores the original template style.
+        fields:
+          - name: preset
+            label: Colour theme
+            widget: select
+            required: true
+            default: classic-blue
+            options:
+              - label: Classic Blue
+                value: classic-blue
+              - label: Neon Light Green
+                value: neon-green
+              - label: Teal
+                value: teal
+              - label: Lavender
+                value: lavender
+              - label: Slate
+                value: slate
+              - label: Sand
+                value: sand
+              - label: Custom
+                value: custom
+          - name: sidebarColor
+            label: Sidebar colour (custom)
+            widget: string
+            required: false
+            pattern: ['^#[0-9a-fA-F]{6}$', 'Use a hex colour like #DBE6F2.']
+            hint: Used only when the colour theme is Custom. e.g. #DBE6F2.
+          - name: headingColor
+            label: Heading colour (custom)
+            widget: string
+            required: false
+            pattern: ['^#[0-9a-fA-F]{6}$', 'Use a hex colour like #14598A.']
+            hint: Used only when the colour theme is Custom. e.g. #14598A.
+          - name: nameFont
+            label: Name font
+            widget: select
+            required: false
+            default: bebas
+            options:
+              - label: Bebas Neue
+                value: bebas
+              - label: Oswald Bold
+                value: oswald
+          - name: headingFont
+            label: Heading font
+            widget: select
+            required: false
+            default: carlito
+            options:
+              - label: Carlito
+                value: carlito
+              - label: Oswald Bold
+                value: oswald
+              - label: PT Serif
+                value: serif
+          - name: bodyFont
+            label: Body font
+            widget: select
+            required: false
+            default: carlito
+            options:
+              - label: Carlito
+                value: carlito
+              - label: PT Serif
+                value: serif
+          - name: nameSize
+            label: Name size
+            widget: number
+            required: false
+            default: 38
+            min: 18
+            max: 64
+            step: 0.5
+            value_type: float
+            hint: Default 38. Leave blank to use the default.
+          - name: titleSize
+            label: Title size
+            widget: number
+            required: false
+            default: 14.5
+            min: 10
+            max: 24
+            step: 0.5
+            value_type: float
+            hint: Default 14.5. Leave blank to use the default.
+          - name: headingSize
+            label: Heading size
+            widget: number
+            required: false
+            default: 12.5
+            min: 9
+            max: 20
+            step: 0.5
+            value_type: float
+            hint: Default 12.5. Applies to all section headings. Leave blank to use the default.
+          - name: bodySize
+            label: Body text size
+            widget: number
+            required: false
+            default: 10.2
+            min: 8
+            max: 14
+            step: 0.1
+            value_type: float
+            hint: Default 10.2. Applies to bullets and paragraphs. Leave blank to use the default.
+          - name: detailSize
+            label: Detail text size
+            widget: number
+            required: false
+            default: 9.2
+            min: 7
+            max: 12
+            step: 0.1
+            value_type: float
+            hint: Default 9.2. Applies to the grey education detail lines. Leave blank to use the default.
       - name: labels
         label: Section headings
         widget: object
