@@ -24,7 +24,7 @@ Open `http://localhost:8000`. Serve over HTTP rather than opening `index.html` d
 - `index.html` — page content, case-study dialogs, contact form
 - `styles.css` — design system, dark/light themes and responsive layouts
 - `script.js` — theme persistence, mobile navigation, scroll effects, filters and dialogs
-- `portrait.jpg` — portrait image (currently a placeholder)
+- `portrait.jpg` — portrait photo, cropped to 4:3 at 1200×900
 - `og-image.jpg` — 1200×630 social sharing card
 - `favicon.svg` — site icon
 - `404.html` — custom not-found page
@@ -44,19 +44,42 @@ Replace `portrait.jpg` with your own photo, keeping the same filename so no code
 
 ## Deploy on Cloudflare Pages
 
-The site is served by the Cloudflare Pages project at `https://roshrv.pages.dev` and redeploys automatically when `main` is pushed.
+The site is live at `https://roshrv.pages.dev`, served by the Cloudflare Pages project `roshrv`. Automatic Git deployments are not currently enabled for this project, so publish a new build from the dashboard or with Wrangler.
 
-To connect it from scratch:
+### Dashboard (direct upload)
 
-1. Open **Workers & Pages → Create → Pages → Connect to Git**.
-2. Select `roshrv27/new-portfolio`.
-3. Project name: `roshrv` (this gives `https://roshrv.pages.dev`).
-4. Production branch: `main`.
-5. Framework preset: **None**.
-6. Build command: `exit 0`.
-7. Build output directory: `/`.
-8. Deploy.
+1. Open **Workers & Pages → `roshrv` → Create deployment**.
+2. Upload the deployable files, or a zip containing them.
+3. Deploy, then verify the canonical, Open Graph, `og-image.jpg`, `robots.txt` and `sitemap.xml` URLs.
 
-If the repository does not appear, grant Cloudflare access to it under **GitHub → Settings → Applications → Cloudflare Pages**.
+The deployable files are:
+
+- `index.html`
+- `404.html`
+- `styles.css`
+- `script.js`
+- `portrait.jpg`
+- `og-image.jpg`
+- `favicon.svg`
+- `robots.txt`
+- `sitemap.xml`
+
+Repository-only files such as `README.md` and `.gitignore` should not be uploaded.
+
+### Wrangler
+
+```bash
+npx wrangler login
+npx wrangler pages deploy . --project-name roshrv
+```
+
+### Git-connected setup
+
+If you reconnect the project to Git instead, use:
+
+1. Production branch: `main`
+2. Framework preset: **None**
+3. Build command: `exit 0`
+4. Build output directory: `/`
 
 If you choose a different project name, update the canonical, Open Graph, Twitter, sitemap and robots URLs to match.
