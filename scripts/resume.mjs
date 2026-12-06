@@ -23,10 +23,10 @@ const PAGE_WIDTH = 595.28;
 const PAGE_HEIGHT = 841.89;
 const TOP = 42;
 const BOTTOM = 804;
-const SIDEBAR = { x: 21, top: 26, width: 169, height: 790 };
-const LEFT = { x: 34, width: 152 };
-const NAME_BOX = { x: 25, width: 158 };
-const RIGHT = { x: 197, width: 370 };
+const SIDEBAR = { x: 21, top: 26, width: 186, height: 790 };
+const LEFT = { x: 28, width: 166 };
+const NAME_BOX = { x: 24, width: 172 };
+const RIGHT = { x: 214, width: 353 };
 
 const hex = (value) => {
   const int = Number.parseInt(value.slice(1), 16);
@@ -536,7 +536,7 @@ const heading = (fonts, label, { icon = null, rightColumn = false } = {}) => {
     {
       size: 12.5,
       leading: 1.2,
-      indent: icon ? 14 : 0,
+      indent: icon ? 16 : 0,
       bulletText: icon,
       bulletFont: icon ? "emoji" : "regular",
       bulletColor: COLORS.heading,
@@ -571,7 +571,7 @@ const buildLeftItems = (fonts, resume) => {
     textItem(fonts, segments, {
       size: 10.5,
       leading: 1.25,
-      indent: 14,
+      indent: 16,
       bulletText: icon,
       bulletFont: "emoji",
       spaceAfter
