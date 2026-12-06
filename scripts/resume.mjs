@@ -440,7 +440,7 @@ const addLinkRefs = (doc, page, links) => {
   page.node.set(PDFName.of("Annots"), doc.context.obj(refs));
 };
 
-const drawColumn = (doc, page, fonts, entries, column, links) => {
+const drawColumn = (doc, page, fonts, entries, column, links, pinImage) => {
   let y = TOP;
   let first = true;
   for (const entry of entries) {
@@ -468,13 +468,23 @@ const drawColumn = (doc, page, fonts, entries, column, links) => {
     item.lines.forEach((line, lineIndex) => {
       const baselineTop = y + line.maxSize * 0.82;
       if (item.bulletText && lineIndex === 0) {
-        page.drawText(item.bulletText, {
-          x: baseX,
-          y: PAGE_HEIGHT - baselineTop,
-          font: fontForSegment(fonts, { font: item.bulletFont, emoji: item.bulletFont === "emoji" }),
-          size: item.bulletFont === "emoji" ? Math.min(11, item.size) : item.size,
-          color: item.bulletColor || COLORS.body
-        });
+        if (item.bulletText === "📍" && pinImage) {
+          const iconSize = 11.5;
+          page.drawImage(pinImage, {
+            x: baseX,
+            y: PAGE_HEIGHT - (y + iconSize),
+            width: iconSize,
+            height: iconSize
+          });
+        } else {
+          page.drawText(item.bulletText, {
+            x: baseX,
+            y: PAGE_HEIGHT - baselineTop,
+            font: fontForSegment(fonts, { font: item.bulletFont, emoji: item.bulletFont === "emoji" }),
+            size: item.bulletFont === "emoji" ? Math.min(11, item.size) : item.size,
+            color: item.bulletColor || COLORS.body
+          });
+        }
       }
       // Merge adjacent pieces with the same style into a single text run.
       // Drawing whole runs (rather than word-by-word) keeps glyph advances
@@ -505,6 +515,17 @@ const drawColumn = (doc, page, fonts, entries, column, links) => {
         const runWidth = font.widthOfTextAtSize(run.text, size);
         const baseline = baselineTop - (run.segment.super ? size * 0.42 : 0);
         const color = run.segment.color || item.color || COLORS.body;
+        if (run.segment.emoji && run.text.trim() === "📍" && pinImage) {
+          const iconSize = size * 1.05;
+          page.drawImage(pinImage, {
+            x: cursor,
+            y: PAGE_HEIGHT - (y + iconSize),
+            width: iconSize,
+            height: iconSize
+          });
+          cursor += runWidth;
+          continue;
+        }
         page.drawText(run.text, {
           x: cursor,
           y: PAGE_HEIGHT - baseline,
@@ -728,6 +749,9 @@ export const buildResumePdf = async ({ root, contentDir, distDir }) => {
   const { fileName, resume } = await loadActiveResume(contentDir);
   const doc = await PDFDocument.create();
   const fonts = await loadFonts(doc, root);
+  const pinImage = await doc.embedPng(
+    await readFile(path.join(root, "assets", "icons", "location-pin.png"))
+  );
 
   const leftItems = buildLeftItems(fonts, resume);
   const rightItems = buildRightItems(fonts, resume);
@@ -755,8 +779,8 @@ export const buildResumePdf = async ({ root, contentDir, distDir }) => {
       color: COLORS.sidebar
     });
     const links = [];
-    drawColumn(doc, page, fonts, leftPages[index] || [], LEFT, links);
-    drawColumn(doc, page, fonts, rightPages[index] || [], RIGHT, links);
+    drawColumn(doc, page, fonts, leftPages[index] || [], LEFT, links, pinImage);
+    drawColumn(doc, page, fonts, rightPages[index] || [], RIGHT, links, pinImage);
     addLinkRefs(doc, page, links);
   }
 
