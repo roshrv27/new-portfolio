@@ -47,4 +47,6 @@ Replace `portrait.jpg` with your own photo, keeping the same filename so no code
 
 If the repository does not appear, grant Cloudflare access to it under **GitHub → Settings → Applications → Cloudflare Pages**.
 
+> **Name note:** `new-portfolio.pages.dev` is already used by an unrelated site. Use the project name `raviroshan-v2` — or, if you choose another name, update the canonical, Open Graph, sitemap and robots URLs to match.
+
 The site has no build tooling, so any push to `main` can redeploy the static files directly.
