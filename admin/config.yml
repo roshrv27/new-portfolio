@@ -647,7 +647,7 @@ collections:
   - name: resume_templates
     label: Resume Templates
     label_singular: Resume Template
-    icon: id-card
+    icon: folder
     folder: content/resumes
     extension: json
     format: json

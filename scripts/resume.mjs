@@ -23,10 +23,10 @@ const PAGE_WIDTH = 595.28;
 const PAGE_HEIGHT = 841.89;
 const TOP = 42;
 const BOTTOM = 804;
-const SIDEBAR = { x: 20, top: 26, width: 148, height: 790 };
-const LEFT = { x: 42, width: 122 };
-const NAME_BOX = { x: 29, width: 132 };
-const RIGHT = { x: 182, width: 385 };
+const SIDEBAR = { x: 21, top: 26, width: 147, height: 790 };
+const LEFT = { x: 34, width: 130 };
+const NAME_BOX = { x: 25, width: 140 };
+const RIGHT = { x: 175, width: 393 };
 
 const hex = (value) => {
   const int = Number.parseInt(value.slice(1), 16);
@@ -536,7 +536,7 @@ const heading = (fonts, label, { icon = null, rightColumn = false } = {}) => {
     {
       size: 12.5,
       leading: 1.2,
-      indent: icon ? 18 : 0,
+      indent: icon ? 14 : 0,
       bulletText: icon,
       bulletFont: icon ? "emoji" : "regular",
       bulletColor: COLORS.heading,
@@ -550,9 +550,9 @@ const heading = (fonts, label, { icon = null, rightColumn = false } = {}) => {
 
 const bullet = (fonts, text, { spaceAfter = 4, leading = 1.3 } = {}) =>
   textItem(fonts, text, {
-    size: 10.8,
+    size: 10.2,
     leading,
-    indent: 12,
+    indent: 10,
     bulletText: "•",
     bulletFont: "regular",
     spaceAfter
@@ -564,10 +564,10 @@ const buildLeftItems = (fonts, resume) => {
 
   items.push({ kind: "name", text: header.name, spaceAfter: 4 });
   items.push(
-    textItem(fonts, header.title, { size: 16, leading: 1.15, spaceAfter: 14 })
+    textItem(fonts, header.title, { size: 14.5, leading: 1.18, spaceAfter: 14 })
   );
 
-  const contact = (icon, segments, spaceAfter = 7) =>
+  const contact = (icon, segments, spaceAfter = 12) =>
     textItem(fonts, segments, {
       size: 10.5,
       leading: 1.25,
@@ -583,7 +583,7 @@ const buildLeftItems = (fonts, resume) => {
     contact(
       "✉",
       [{ text: header.email, color: COLORS.link, underline: true, link: `mailto:${header.email}` }],
-      18
+      20
     )
   );
 
@@ -591,13 +591,13 @@ const buildLeftItems = (fonts, resume) => {
   resume.education.forEach((entry, index) => {
     const segments = parseMarkup(entry.heading, { bold: true });
     if (entry.institution) segments.push({ text: `, ${entry.institution}` });
-    items.push(textItem(fonts, segments, { size: 10.8, leading: 1.28, spaceAfter: 1 }));
+    items.push(textItem(fonts, segments, { size: 10.2, leading: 1.28, spaceAfter: 1 }));
     items.push(
       textItem(fonts, entry.detail, {
-        size: 10,
+        size: 9.2,
         leading: 1.25,
         color: COLORS.muted,
-        spaceAfter: index === resume.education.length - 1 ? 14 : 8
+        spaceAfter: index === resume.education.length - 1 ? 16 : 11
       })
     );
   });
@@ -619,7 +619,7 @@ const buildRightItems = (fonts, resume) => {
   const { header, labels } = resume;
 
   items.push(heading(fonts, labels.summary, { rightColumn: true }));
-  items.push(textItem(fonts, resume.summary, { size: 10.8, leading: 1.4, spaceAfter: 12, keepWithNext: true }));
+  items.push(textItem(fonts, resume.summary, { size: 10.2, leading: 1.5, spaceAfter: 12, keepWithNext: true }));
 
   items.push(
     textItem(
@@ -640,7 +640,7 @@ const buildRightItems = (fonts, resume) => {
 
   items.push(heading(fonts, labels.highlights, { rightColumn: true }));
   resume.highlights.forEach((item) =>
-    items.push(bullet(fonts, item, { spaceAfter: 10, leading: 1.45 }))
+    items.push(bullet(fonts, item, { spaceAfter: 10, leading: 1.55 }))
   );
 
   const experienceHeading = heading(fonts, labels.experience, { rightColumn: true });
@@ -664,12 +664,12 @@ const buildRightItems = (fonts, resume) => {
         keepWithNext: true
       })
     );
-    items.push(textItem(fonts, `(${entry.dateRange})`, { size: 10.8, leading: 1.28, spaceAfter: 5 }));
+    items.push(textItem(fonts, `(${entry.dateRange})`, { size: 10.2, leading: 1.28, spaceAfter: 5 }));
     entry.lines.forEach((line, lineIndex) => {
       items.push(
         textItem(fonts, line, {
-          size: 10.8,
-          leading: 1.3,
+          size: 10.2,
+          leading: 1.42,
           spaceAfter: lineIndex === entry.lines.length - 1 ? 4 : 4
         })
       );
@@ -690,7 +690,7 @@ const applyExtraSections = (fonts, resume, leftItems, rightItems) => {
     );
     for (const itemText of section.items || []) {
       if (section.bodyType === "paragraphs") {
-        target.push(textItem(fonts, itemText, { size: 10.8, leading: 1.3, spaceAfter: 5 }));
+        target.push(textItem(fonts, itemText, { size: 10.2, leading: 1.42, spaceAfter: 5 }));
       } else {
         target.push(bullet(fonts, itemText, { spaceAfter: 4 }));
       }
