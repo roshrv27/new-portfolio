@@ -597,7 +597,7 @@ collections:
           - name: email
             label: Email address
             widget: string
-            hint: Used by the contact links, form and résumé request.
+            hint: Used by the contact links and form.
           - name: location
             label: Location
             widget: string
@@ -642,3 +642,238 @@ collections:
                 label: Locale
                 widget: hidden
                 default: en_GB
+
+  # ── Downloadable résumé ─────────────────────────────────────────────────────
+  - name: resume_templates
+    label: Resume Templates
+    label_singular: Resume Template
+    icon: id-card
+    folder: content/resumes
+    extension: json
+    format: json
+    create: true
+    identifier_field: templateName
+    summary: "{{templateName}}"
+    fields:
+      - name: templateName
+        label: Template name
+        widget: string
+        required: true
+        hint: e.g. Template 1. Identifies this saved résumé template.
+      - name: activeTemplate
+        label: Use for downloadable résumé
+        widget: boolean
+        required: false
+        default: false
+        hint: Turn this on for exactly one template. The active template is generated as /resume.pdf.
+      - name: header
+        label: Header
+        widget: object
+        fields:
+          - name: name
+            label: Name
+            widget: string
+            required: true
+          - name: title
+            label: Professional title
+            widget: string
+            required: true
+          - name: phone
+            label: Phone
+            widget: string
+            required: false
+            hint: Leave blank to omit this line from the PDF.
+          - name: location
+            label: Location
+            widget: string
+            required: true
+          - name: email
+            label: Email address
+            widget: string
+            required: true
+          - name: githubIntro
+            label: GitHub intro line
+            widget: string
+            required: true
+          - name: githubUrl
+            label: GitHub URL
+            widget: string
+            required: true
+      - name: labels
+        label: Section headings
+        widget: object
+        hint: These labels are printed exactly as entered.
+        fields:
+          - name: education
+            label: Education heading
+            widget: string
+            required: true
+          - name: technicalSkills
+            label: Technical Skills heading
+            widget: string
+            required: true
+          - name: achievements
+            label: Achievements heading
+            widget: string
+            required: true
+          - name: certifications
+            label: Certifications heading
+            widget: string
+            required: true
+          - name: summary
+            label: Professional Summary heading
+            widget: string
+            required: true
+          - name: highlights
+            label: Profile Highlights heading
+            widget: string
+            required: true
+          - name: experience
+            label: Professional Experience heading
+            widget: string
+            required: true
+      - name: education
+        label: Education
+        label_singular: Education entry
+        widget: list
+        summary: "{{heading}} — {{detail}}"
+        fields:
+          - name: heading
+            label: Heading
+            widget: string
+            required: true
+            hint: Use ^th^ for a superscript suffix, e.g. 12^th^ Standard.
+          - name: institution
+            label: Institution
+            widget: string
+            required: false
+          - name: detail
+            label: Detail line
+            widget: string
+            required: true
+      - name: technicalSkills
+        label: Technical Skills
+        label_singular: Skill
+        widget: list
+        summary: "{{item}}"
+        fields:
+          - name: item
+            label: Skill
+            widget: string
+            required: true
+      - name: summary
+        label: Professional Summary
+        widget: text
+        required: true
+        hint: Keep to about four lines so the résumé stays at two pages.
+      - name: highlights
+        label: Profile Highlights
+        label_singular: Highlight
+        widget: list
+        summary: "{{item}}"
+        fields:
+          - name: item
+            label: Highlight
+            widget: text
+            required: true
+            hint: Use **bold** for emphasized phrases.
+      - name: achievements
+        label: Achievements
+        label_singular: Achievement
+        widget: list
+        summary: "{{item}}"
+        fields:
+          - name: item
+            label: Achievement
+            widget: text
+            required: true
+            hint: Use **bold** for emphasized phrases.
+      - name: certifications
+        label: Certifications
+        label_singular: Certification
+        widget: list
+        summary: "{{item}}"
+        fields:
+          - name: item
+            label: Certification
+            widget: string
+            required: true
+      - name: experience
+        label: Professional Experience
+        label_singular: Role
+        widget: list
+        summary: "{{role}} — {{company}}"
+        fields:
+          - name: role
+            label: Role
+            widget: string
+            required: true
+          - name: company
+            label: Company
+            widget: string
+            required: true
+          - name: companyNote
+            label: Company note
+            widget: string
+            required: false
+            hint: e.g. (formerly GlobalLogic). Leave blank if not needed.
+          - name: location
+            label: Location
+            widget: string
+            required: true
+          - name: dateRange
+            label: Date range
+            widget: string
+            required: true
+            hint: e.g. 2022 – Present.
+          - name: lines
+            label: Paragraph lines
+            label_singular: Line
+            widget: list
+            summary: "{{item}}"
+            hint: Keep each role to two or three short paragraphs so the résumé stays at two pages.
+            fields:
+              - name: item
+                label: Line
+                widget: text
+                required: true
+      - name: extraSections
+        label: Extra sections
+        label_singular: Extra section
+        widget: list
+        summary: "{{title}}"
+        hint: Add new résumé sections here without code changes. Each section is appended at the end of the chosen column.
+        fields:
+          - name: title
+            label: Section title
+            widget: string
+            required: true
+          - name: column
+            label: Column
+            widget: select
+            required: true
+            options:
+              - label: Left sidebar
+                value: left
+              - label: Right column
+                value: right
+          - name: bodyType
+            label: Body type
+            widget: select
+            required: true
+            options:
+              - label: Bullet points
+                value: bullets
+              - label: Paragraphs
+                value: paragraphs
+          - name: items
+            label: Items
+            label_singular: Item
+            widget: list
+            summary: "{{item}}"
+            fields:
+              - name: item
+                label: Item
+                widget: text
+                required: true
+                hint: Use **bold** for emphasized phrases.

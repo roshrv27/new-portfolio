@@ -1,0 +1,154 @@
+{
+  "templateName": "Template 1",
+  "activeTemplate": true,
+  "header": {
+    "name": "Ravi Roshan",
+    "title": "Quality Engineering Consultant",
+    "phone": "+91-7827140503",
+    "location": "Greater Noida",
+    "email": "roshan.rv27@gmail.com",
+    "githubIntro": "Visit my GitHub account below",
+    "githubUrl": "https://github.com/roshrv27"
+  },
+  "labels": {
+    "education": "EDUCATION",
+    "technicalSkills": "TECHNICAL SKILLS",
+    "achievements": "ACHIEVEMENTS",
+    "certifications": "CERTIFICATIONS",
+    "summary": "PROFESSIONAL SUMMARY",
+    "highlights": "PROFILE HIGHLIGHTS",
+    "experience": "PROFESSIONAL EXPERIENCE"
+  },
+  "education": [
+    {
+      "heading": "B.E. (EEE)",
+      "institution": "BMS Institute of Technology",
+      "detail": "2012, First Class with Distinction"
+    },
+    {
+      "heading": "12^th^ Standard (CBSE)",
+      "institution": "",
+      "detail": "2008, 74%"
+    },
+    {
+      "heading": "10^th^ Standard (CBSE)",
+      "institution": "",
+      "detail": "2006, 92%"
+    }
+  ],
+  "technicalSkills": [
+    "Test and team management",
+    "Stakeholder management",
+    "Test planning and estimation",
+    "Automation Framework development (Hybrid approach)",
+    "Playwright",
+    "Selenium WebDriver",
+    "Taiko",
+    "UFT",
+    "TestComplete",
+    "Rational Functional Tester",
+    "VBScript",
+    "Java",
+    "JavaScript & Node.js",
+    "TypeScript",
+    "Python",
+    "FastAPI",
+    "SQL",
+    "XML",
+    "JSON",
+    "REST APIs",
+    "API testing – SOAP UI and Postman",
+    "Jira",
+    "Team Foundation Server",
+    "Rally",
+    "MTM",
+    "Jenkins",
+    "SourceTree (Bitbucket)",
+    "Git and SVN"
+  ],
+  "summary": "Quality engineering consultant with more than a decade of experience across banking, pensions, automotive, energy and cloud programmes. I lead 14 SDETs at Hitachi Digital Services (formerly GlobalLogic), owning integration assurance for a legacy-to-cloud migration and Playwright + AI automation with human review. Certified in ISTQB Foundation and Google Cloud Associate Cloud Engineer.",
+  "highlights": [
+    "**Strong structured testing knowledge** and thorough understanding of quality assurance testing methodologies **and concepts**, demonstrating deep knowledge and hands-on experience mainly with **Functional and Automation testing** across web and desktop applications",
+    "**Led high-performing testing teams of 14, 6 and 4 SDETs** for large-scale cross-functional projects consisting of various web applications and web services",
+    "Impressive success in facilitating projects and guiding cross-functional teams for execution of projects using **Agile-Scrum** practices and evidence-based release governance",
+    "Drove simplification by developing an **Automation Framework** for the team using Playwright with AI-assisted test design and triage, with human review intact",
+    "Experience in **CI/CD pipelines** using Jenkins, Git and orchestrated delivery workflows",
+    "Extensive experience and knowledge in **Testing lifecycle and core Testing Techniques**, including Requirements and Functional Analysis, Test Planning, Test Estimation, Test Preparation, Test Execution, Test Reporting and Defect Management",
+    "Maintained a **strong Customer relationship** and trust by excellent delivery in the last few years, resulting in the company being treated as a partner rather than a vendor or supplier",
+    "Part of **hiring panel** for QA competency, with responsibility for hiring and onboarding SDETs",
+    "Responsible for **training and upskilling** of new joiners in QA competency",
+    "Owned the **on-time delivery, risk identification and mitigation planning** for the entire cycle of the programme"
+  ],
+  "achievements": [
+    "**State Rank 3 & AIR 31** in National Cyber Olympiad (2004)",
+    "Received **Topper’s Award** in training batch at Wipro (2012)",
+    "**Feather in the cap** for automation POC of smoke tests (Wipro Technologies)",
+    "**2 Bravo Awards** (Bravura Solutions)"
+  ],
+  "certifications": [
+    "ISTQB certified Foundation level",
+    "Google Cloud Associate Cloud Engineer certification",
+    "Superannuation certification (Bravura)",
+    "JavaScript and Node.js certification (Coforge)",
+    "Certified for Agile and Scrum practices (Wipro)"
+  ],
+  "experience": [
+    {
+      "role": "Consultant — Quality Engineering",
+      "company": "Hitachi Digital Services",
+      "companyNote": "(formerly GlobalLogic)",
+      "location": "Greater Noida",
+      "dateRange": "2022 – Present",
+      "lines": [
+        "Leading quality engineering on a US industrial and automotive programme, with a team of 14 SDETs and a mandate to de-risk a phased legacy-to-cloud migration.",
+        "Own the integration test strategy for on-premises-to-cloud workflows — risk mapping, validation design, automated evidence and sign-off.",
+        "Architect Playwright automation with AI-assisted test design and triage, with human review built into the workflow."
+      ]
+    },
+    {
+      "role": "Senior Test Engineer",
+      "company": "Coforge",
+      "companyNote": "",
+      "location": "Greater Noida",
+      "dateRange": "2021 – 2022",
+      "lines": [
+        "Led a 6-SDET automation team on the SEI banking and finance programme, defining framework standards and CI/CD practices that kept delivery predictable.",
+        "Owned hiring, onboarding and mentoring for the QA capability."
+      ]
+    },
+    {
+      "role": "Senior Test Analyst",
+      "company": "Bravura Solutions LLP",
+      "companyNote": "",
+      "location": "Gurugram",
+      "dateRange": "2019 – 2021",
+      "lines": [
+        "Led a 4-SDET automation team on an AU delivery for a banking platform.",
+        "Automated end-to-end superannuation and pension product lifecycles and mentored new joiners."
+      ]
+    },
+    {
+      "role": "Test Analyst",
+      "company": "Bravura Solutions",
+      "companyNote": "",
+      "location": "Gurugram",
+      "dateRange": "2015 – 2018",
+      "lines": [
+        "Automation tester in a 13-member Sonata team (Banking & Finance domain).",
+        "Automated and maintained business scenarios."
+      ]
+    },
+    {
+      "role": "Project Engineer",
+      "company": "Wipro Technologies",
+      "companyNote": "",
+      "location": "Greater Noida",
+      "dateRange": "2012 – 2015",
+      "lines": [
+        "Worked in an Agile team in energy, natural gas and utilities, with frequently changing requirements.",
+        "Participated in scrum meetings and reviews and developed test scenarios."
+      ]
+    }
+  ],
+  "extraSections": []
+}

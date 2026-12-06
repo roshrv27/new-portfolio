@@ -51,10 +51,21 @@ Content is deliberately split into one file per section:
 | Experience | `content/experience.json` | Roles, highlights, credentials and closing note |
 | Contact | `content/contact.json` | Contact copy, details, form labels and footer |
 | Site settings | `content/site.json` | Name, email, canonical URL and search/social metadata |
+| Resume Templates | `content/resumes/*.json` | Downloadable PDF résumé content; saved templates and extra sections |
 
 Use `**bold**` and `*italic*` in any field whose hint mentions inline formatting. The build escapes the text first and then applies those two styles, so raw HTML is not accepted.
 
 Images uploaded through the CMS land in `media/`. The build reads their real dimensions, so replacing a portrait or social image does not require editing width and height values. JPEG replacements also receive the legacy root aliases `/portrait.jpg` and `/og-image.jpg`.
+
+### Downloadable résumé
+
+The **Download résumé** button in the Experience credentials card links to `/resume.pdf`, which the build generates from the active template in **CMS → Resume Templates**. The layout is the fixed Template 1 sidebar design in `scripts/resume.mjs`; only the content comes from the CMS.
+
+- **Saved templates:** each entry in Resume Templates is a complete résumé variant (`content/resumes/template-1.json`, `template-2.json`, …). Create a new entry to save another variant, then turn on **Use for downloadable résumé** for exactly one template. The build generates `/resume.pdf` from the active entry.
+- **Extra sections:** the Extra sections list inside any template can add new sections to the left sidebar or right column (bullets or paragraphs) without code changes. Extra sections are appended at the end of the chosen column.
+- **Independence:** creating entries in the Resume Templates edits only the PDF. Changes to the website sections (Home, Experience, and so on) do not flow into the PDF unless the same change is made in the active résumé template.
+- **Two-page target:** keep experience entries to two or three concise paragraph lines each. The build warns if the base résumé flows beyond two pages.
+- **Phone number:** the phone field is printed in the public PDF. Leave it blank in the CMS if the number should be omitted.
 
 ### Content conventions
 
@@ -76,6 +87,8 @@ admin/
   config.yml        CMS collections and fields
 media/              Portrait, social image and CMS uploads
 scripts/build.mjs   Content validation, rendering and asset copy
+scripts/resume.mjs  Downloadable PDF résumé renderer (Template 1 layout)
+assets/fonts/resume Embedded résumé fonts (SIL Open Font License)
 styles.css          Design system, themes and responsive layouts
 script.js           Theme, navigation, scroll effects, filters, dialogs and contact form
 404.html            Custom not-found page
@@ -164,7 +177,7 @@ Until that Worker is configured, the CMS login screen still offers **Sign In Usi
 Before pushing a change that affects the build:
 
 1. Run `npm run build`.
-2. Run `npm run preview` and check the homepage, filters, dialogs, contact links and `/admin/`.
+2. Run `npm run preview` and check the homepage, filters, dialogs, contact links, `/admin/` and `/resume.pdf`.
 3. Check the browser console for errors.
 4. Commit source and content, not `dist/`.
 5. Push to `main` and confirm the Cloudflare Pages deployment succeeds.

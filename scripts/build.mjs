@@ -3,6 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import Mustache from "mustache";
 import { imageSize } from "image-size";
+import { buildResumePdf } from "./resume.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = path.join(ROOT, "dist");
@@ -189,9 +190,7 @@ experience.roles = experience.roles.map((role) => ({
   hasSkills: Array.isArray(role.skills) && role.skills.length > 0,
   skillsAriaLabel: role.current ? "Current role skills" : "Role skills"
 }));
-experience.resumeHref = `mailto:${site.email}?subject=${encodeURIComponent(
-  `Résumé request — ${site.name}`
-)}`;
+experience.resumeHref = "/resume.pdf";
 
 contact.meta = contact.meta.map((item) => ({
   ...item,
@@ -279,6 +278,9 @@ if (["jpg", "jpeg"].includes(social.type)) {
 }
 await Promise.all(legacyAliases);
 
+const resume = await buildResumePdf({ root: ROOT, contentDir: CONTENT, distDir: DIST });
+
 console.log(
-  `Built dist/ with ${work.items.length} work items, ${experience.roles.length} roles and ${capabilities.items.length} capabilities.`
+  `Built dist/ with ${work.items.length} work items, ${experience.roles.length} roles and ${capabilities.items.length} capabilities. ` +
+    `Résumé: ${resume.templateName} (${resume.pageCount} page${resume.pageCount === 1 ? "" : "s"}).`
 );
