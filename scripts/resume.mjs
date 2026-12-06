@@ -388,31 +388,29 @@ const prepareItem = (fonts, item, columnWidth) => {
   if (item.kind === "socialBar") {
     const labelFont = fontForSegment(fonts, { bold: true, fontFamily: item.fontFamily }, item.fontFamily);
     const urlFont = fontForSegment(fonts, { fontFamily: item.bodyFamily }, item.bodyFamily);
+    item.iconGap = 7;
     item.links.forEach((link) => {
       link.labelWidth = labelFont.widthOfTextAtSize(link.label, item.labelSize);
-      link.urlWidth = urlFont.widthOfTextAtSize(link.displayUrl, item.urlSize);
-      link.groupWidth = item.iconSize + 5 + link.labelWidth;
+      link.urlSizeEff = item.urlSize;
+      link.urlWidth = urlFont.widthOfTextAtSize(link.displayUrl, link.urlSizeEff);
+      link.groupWidth = item.iconSize + item.iconGap + link.labelWidth;
     });
-    if (item.variant === "print") {
-      const widths = item.links.map((link) => Math.max(link.groupWidth, link.urlWidth));
-      const total = widths.reduce((sum, value) => sum + value, 0);
-      const gap = item.links.length > 1 ? Math.max(10, (columnWidth - total) / (item.links.length - 1)) : 0;
-      const blockWidth = total + gap * Math.max(0, item.links.length - 1);
-      let startX = Math.max(0, (columnWidth - blockWidth) / 2);
-      item.slots = widths.map((width) => {
-        const slot = { x: startX, width };
-        startX += width + gap;
-        return slot;
-      });
-      item.slotGap = gap;
-    } else {
-      const slotWidth = columnWidth / item.links.length;
-      item.slots = item.links.map((_, index) => ({ x: index * slotWidth, width: slotWidth }));
-      item.slotGap = 0;
-    }
+    const slotWidth = columnWidth / item.links.length;
+    item.slots = item.links.map((link, index) => {
+      if (item.variant === "print" && link.urlWidth > slotWidth - 8) {
+        link.urlSizeEff = Math.max(6, (item.urlSize * (slotWidth - 8)) / link.urlWidth);
+        link.urlWidth = urlFont.widthOfTextAtSize(link.displayUrl, link.urlSizeEff);
+      }
+      return { x: index * slotWidth, width: slotWidth };
+    });
+    item.slotGap = 0;
     const labelLine = item.labelSize * 1.3;
+    const urlLine =
+      item.variant === "print"
+        ? Math.max(...item.links.map((link) => (link.urlSizeEff || item.urlSize) * 1.3))
+        : 0;
     item.height =
-      14 + labelLine + (item.variant === "print" ? item.urlSize * 1.3 : 0) + (item.spaceAfter || 0);
+      18 + labelLine + (item.variant === "print" ? 3 + urlLine : 0) + (item.spaceAfter || 0);
     item.lines = [{ pieces: [], height: item.height - (item.spaceAfter || 0), maxSize: item.labelSize }];
     return item;
   }
@@ -585,7 +583,7 @@ const drawColumn = (doc, page, fonts, entries, column, links, icons) => {
       item.slots.forEach((slot, index) => {
         const link = item.links[index];
         const groupX = column.x + slot.x + (slot.width - link.groupWidth) / 2;
-        const labelTop = barTop + 7;
+        const labelTop = barTop + 9;
         if (icons?.[link.icon]) {
           page.drawImage(icons[link.icon], {
             x: groupX,
@@ -595,7 +593,7 @@ const drawColumn = (doc, page, fonts, entries, column, links, icons) => {
           });
         }
         page.drawText(link.label, {
-          x: groupX + item.iconSize + 5,
+          x: groupX + item.iconSize + (item.iconGap || 7),
           y: PAGE_HEIGHT - (labelTop + item.labelSize * 0.82),
           font: labelFont,
           size: item.labelSize,
@@ -605,9 +603,9 @@ const drawColumn = (doc, page, fonts, entries, column, links, icons) => {
           const urlX = column.x + slot.x + (slot.width - link.urlWidth) / 2;
           page.drawText(link.displayUrl, {
             x: urlX,
-            y: PAGE_HEIGHT - (labelTop + item.labelSize * 1.3 + item.urlSize * 0.82),
+            y: PAGE_HEIGHT - (labelTop + item.labelSize * 1.3 + 3 + (link.urlSizeEff || item.urlSize) * 0.82),
             font: urlFont,
-            size: item.urlSize,
+            size: link.urlSizeEff || item.urlSize,
             color: hex("#64748B")
           });
         }
@@ -950,12 +948,12 @@ const buildRightItems = (fonts, resume, variant = "digital") => {
       links: socialLinks,
       labelSize,
       urlSize: 8.5,
-      iconSize: labelSize * 1.05,
+      iconSize: labelSize * 1.2,
       fontFamily: fontsChoice.heading,
       bodyFamily: fontsChoice.body,
       color: headingRgb,
-      spaceBefore: 6,
-      spaceAfter: 12,
+      spaceBefore: 10,
+      spaceAfter: 16,
       keepWithNext: true
     });
   }
