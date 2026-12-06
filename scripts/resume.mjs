@@ -385,6 +385,37 @@ const prepareItem = (fonts, item, columnWidth) => {
     item.height = item.lines[0].height + item.spaceAfter;
     return item;
   }
+  if (item.kind === "socialBar") {
+    const labelFont = fontForSegment(fonts, { bold: true, fontFamily: item.fontFamily }, item.fontFamily);
+    const urlFont = fontForSegment(fonts, { fontFamily: item.bodyFamily }, item.bodyFamily);
+    item.links.forEach((link) => {
+      link.labelWidth = labelFont.widthOfTextAtSize(link.label, item.labelSize);
+      link.urlWidth = urlFont.widthOfTextAtSize(link.displayUrl, item.urlSize);
+      link.groupWidth = item.iconSize + 5 + link.labelWidth;
+    });
+    if (item.variant === "print") {
+      const widths = item.links.map((link) => Math.max(link.groupWidth, link.urlWidth));
+      const total = widths.reduce((sum, value) => sum + value, 0);
+      const gap = item.links.length > 1 ? Math.max(10, (columnWidth - total) / (item.links.length - 1)) : 0;
+      const blockWidth = total + gap * Math.max(0, item.links.length - 1);
+      let startX = Math.max(0, (columnWidth - blockWidth) / 2);
+      item.slots = widths.map((width) => {
+        const slot = { x: startX, width };
+        startX += width + gap;
+        return slot;
+      });
+      item.slotGap = gap;
+    } else {
+      const slotWidth = columnWidth / item.links.length;
+      item.slots = item.links.map((_, index) => ({ x: index * slotWidth, width: slotWidth }));
+      item.slotGap = 0;
+    }
+    const labelLine = item.labelSize * 1.3;
+    item.height =
+      14 + labelLine + (item.variant === "print" ? item.urlSize * 1.3 : 0) + (item.spaceAfter || 0);
+    item.lines = [{ pieces: [], height: item.height - (item.spaceAfter || 0), maxSize: item.labelSize }];
+    return item;
+  }
   const width = (item.alignName ? HEADING_LEFT.width : columnWidth) - (item.indent || 0) - (item.xOffset || 0);
   item.lines = wrapSegments(fonts, item.segments, item.size, width, item.leading);
   item.height = item.lines.reduce((sum, line) => sum + line.height, 0) + item.spaceAfter;
@@ -517,6 +548,80 @@ const drawColumn = (doc, page, fonts, entries, column, links, icons) => {
         color: item.color || COLORS.heading
       });
       y += line.height + (item.spaceAfter || 0);
+      continue;
+    }
+
+    if (item.kind === "socialBar") {
+      const barTop = y;
+      const barHeight = item.height - (item.spaceAfter || 0);
+      const barBottom = barTop + barHeight;
+      const borderColor = hex("#E2E8F0");
+      const dividerColor = hex("#CBD5E1");
+      page.drawLine({
+        start: { x: column.x, y: PAGE_HEIGHT - barTop },
+        end: { x: column.x + column.width, y: PAGE_HEIGHT - barTop },
+        thickness: 0.8,
+        color: borderColor
+      });
+      page.drawLine({
+        start: { x: column.x, y: PAGE_HEIGHT - barBottom },
+        end: { x: column.x + column.width, y: PAGE_HEIGHT - barBottom },
+        thickness: 0.8,
+        color: borderColor
+      });
+      for (let index = 1; index < item.slots.length; index += 1) {
+        const previous = item.slots[index - 1];
+        const next = item.slots[index];
+        const dividerX = column.x + (previous.x + previous.width + next.x) / 2;
+        page.drawLine({
+          start: { x: dividerX, y: PAGE_HEIGHT - (barTop + 5) },
+          end: { x: dividerX, y: PAGE_HEIGHT - (barBottom - 5) },
+          thickness: 0.8,
+          color: dividerColor
+        });
+      }
+      const labelFont = fontForSegment(fonts, { bold: true, fontFamily: item.fontFamily }, item.fontFamily);
+      const urlFont = fontForSegment(fonts, { fontFamily: item.bodyFamily }, item.bodyFamily);
+      item.slots.forEach((slot, index) => {
+        const link = item.links[index];
+        const groupX = column.x + slot.x + (slot.width - link.groupWidth) / 2;
+        const labelTop = barTop + 7;
+        if (icons?.[link.icon]) {
+          page.drawImage(icons[link.icon], {
+            x: groupX,
+            y: PAGE_HEIGHT - (labelTop + item.iconSize),
+            width: item.iconSize,
+            height: item.iconSize
+          });
+        }
+        page.drawText(link.label, {
+          x: groupX + item.iconSize + 5,
+          y: PAGE_HEIGHT - (labelTop + item.labelSize * 0.82),
+          font: labelFont,
+          size: item.labelSize,
+          color: item.color || COLORS.heading
+        });
+        if (item.variant === "print") {
+          const urlX = column.x + slot.x + (slot.width - link.urlWidth) / 2;
+          page.drawText(link.displayUrl, {
+            x: urlX,
+            y: PAGE_HEIGHT - (labelTop + item.labelSize * 1.3 + item.urlSize * 0.82),
+            font: urlFont,
+            size: item.urlSize,
+            color: hex("#64748B")
+          });
+        }
+        links.push({
+          rect: [
+            column.x + slot.x,
+            PAGE_HEIGHT - barBottom,
+            column.x + slot.x + slot.width,
+            PAGE_HEIGHT - barTop
+          ],
+          url: link.url
+        });
+      });
+      y += item.height;
       continue;
     }
 
@@ -786,7 +891,7 @@ const buildLeftItems = (fonts, resume) => {
   return items;
 };
 
-const buildRightItems = (fonts, resume) => {
+const buildRightItems = (fonts, resume, variant = "digital") => {
   const items = [];
   const { header, labels } = resume;
   const palette = getPalette(resume);
@@ -807,53 +912,52 @@ const buildRightItems = (fonts, resume) => {
     })
   );
 
-  const showUrls = header.showLinkUrls === true;
   const normalizeLink = (value) => {
     const trimmed = String(value).trim();
     return /^(https?:\/\/|mailto:)/i.test(trimmed) ? trimmed : `https://${trimmed}`;
   };
-  const socialLine = (icon, platform, cleanLabel, url, spaceAfter) => {
-    const target = normalizeLink(url);
-    const segments = [{ text: "\uE001", image: icon, link: target }];
-    if (showUrls) {
-      segments.push(
-        { text: ` ${platform}: `, link: target },
-        { text: target, color: headingRgb, underline: true, link: target }
-      );
-    } else {
-      const label =
-        cleanLabel && String(cleanLabel).trim() ? String(cleanLabel).trim() : platform;
-      segments.push({ text: " ", link: target }, { text: label, link: target });
-    }
-    return textItem(fonts, segments, { size: bodySize + 0.6, leading: 1.3, spaceAfter, fontFamily: fontsChoice.body });
-  };
-
-  const socialIntro =
-    header.socialIntro && String(header.socialIntro).trim()
-      ? String(header.socialIntro).trim()
-      : "Connect with me on:";
-  items.push(
-    textItem(fonts, socialIntro, {
-      size: bodySize + 0.6,
-      leading: 1.3,
-      spaceAfter: 4,
-      keepWithNext: true,
-      fontFamily: fontsChoice.body
-    })
-  );
-
-  const hasLinkedin = Boolean(header.linkedinUrl && String(header.linkedinUrl).trim());
-  const hasPortfolio = Boolean(header.portfolioUrl && String(header.portfolioUrl).trim());
-  items.push(
-    socialLine("github", "GitHub", header.githubIntro, header.githubUrl, hasLinkedin || hasPortfolio ? 4 : 16)
-  );
-  if (hasLinkedin) {
-    items.push(
-      socialLine("linkedin", "LinkedIn", header.linkedinIntro, header.linkedinUrl, hasPortfolio ? 4 : 16)
-    );
+  const displayUrl = (value) => normalizeLink(value).replace(/^https?:\/\//i, "");
+  const socialLinks = [];
+  if (header.githubUrl && String(header.githubUrl).trim()) {
+    socialLinks.push({
+      icon: "github",
+      label: "GitHub",
+      url: normalizeLink(header.githubUrl),
+      displayUrl: displayUrl(header.githubUrl)
+    });
   }
-  if (hasPortfolio) {
-    items.push(socialLine("globe", "Portfolio", header.portfolioIntro, header.portfolioUrl, 16));
+  if (header.linkedinUrl && String(header.linkedinUrl).trim()) {
+    socialLinks.push({
+      icon: "linkedin",
+      label: "LinkedIn",
+      url: normalizeLink(header.linkedinUrl),
+      displayUrl: displayUrl(header.linkedinUrl)
+    });
+  }
+  if (header.portfolioUrl && String(header.portfolioUrl).trim()) {
+    socialLinks.push({
+      icon: "globe",
+      label: "Portfolio",
+      url: normalizeLink(header.portfolioUrl),
+      displayUrl: displayUrl(header.portfolioUrl)
+    });
+  }
+  if (socialLinks.length) {
+    const labelSize = bodySize + 0.6;
+    items.push({
+      kind: "socialBar",
+      variant,
+      links: socialLinks,
+      labelSize,
+      urlSize: 8.5,
+      iconSize: labelSize * 1.05,
+      fontFamily: fontsChoice.heading,
+      bodyFamily: fontsChoice.body,
+      color: headingRgb,
+      spaceBefore: 6,
+      spaceAfter: 12,
+      keepWithNext: true
+    });
   }
 
   items.push(heading(fonts, labels.highlights, headingOpts));
@@ -951,6 +1055,8 @@ const applyExtraSections = (fonts, resume, leftItems, rightItems) => {
 
 export const buildResumePdf = async ({ root, contentDir, distDir }) => {
   const { fileName, resume } = await loadActiveResume(contentDir);
+
+  const renderVariant = async (variant) => {
   const doc = await PDFDocument.create();
   const fonts = await loadFonts(doc, root);
   const embedIcon = async (file) =>
@@ -963,7 +1069,7 @@ export const buildResumePdf = async ({ root, contentDir, distDir }) => {
   };
 
   const leftItems = buildLeftItems(fonts, resume);
-  const rightItems = buildRightItems(fonts, resume);
+  const rightItems = buildRightItems(fonts, resume, variant);
   applyExtraSections(fonts, resume, leftItems, rightItems);
 
   const preparedLeft = leftItems.map((item) => prepareItem(fonts, item, LEFT.width));
@@ -993,12 +1099,27 @@ export const buildResumePdf = async ({ root, contentDir, distDir }) => {
     addLinkRefs(doc, page, links);
   }
 
-  doc.setTitle(`${resume.header.name} — Resume`);
+  doc.setTitle(
+    variant === "print" ? `${resume.header.name} — Resume (Print)` : `${resume.header.name} — Resume`
+  );
   doc.setAuthor(resume.header.name);
   doc.setSubject(`${resume.header.title} — ${resume.header.location}`);
   doc.setProducer("Ravi Roshan Portfolio build");
 
   const bytes = await doc.save();
-  await writeFile(path.join(distDir, "resume.pdf"), bytes);
-  return { fileName, templateName: resume.templateName || fileName, pageCount, bytes: bytes.length };
+  return { bytes, pageCount };
+  };
+
+  const digital = await renderVariant("digital");
+  const print = await renderVariant("print");
+  const selected = resume.header.showLinkUrls === true ? print : digital;
+  await writeFile(path.join(distDir, "resume-digital.pdf"), digital.bytes);
+  await writeFile(path.join(distDir, "resume-print.pdf"), print.bytes);
+  await writeFile(path.join(distDir, "resume.pdf"), selected.bytes);
+  return {
+    fileName,
+    templateName: resume.templateName || fileName,
+    pageCount: selected.pageCount,
+    bytes: selected.bytes.length
+  };
 };

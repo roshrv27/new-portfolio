@@ -61,6 +61,8 @@ Images uploaded through the CMS land in `media/`. The build reads their real dim
 
 The **Download résumé** button in the Experience credentials card links to `/resume.pdf`, which the build generates from the active template in **CMS → Resume Templates**. The layout is the fixed Template 1 sidebar design in `scripts/resume.mjs`; only the content comes from the CMS.
 
+Every build also generates both link-bar variants of the active template: `/resume-digital.pdf` (icons + bold labels only, clickable) and `/resume-print.pdf` (icons + labels with each web address printed underneath in slate). `/resume.pdf` serves the digital variant by default, or the print variant when **Main download is print version** is turned on for the active template. The social links sit in a bordered horizontal bar below the Professional Summary, with GitHub and Portfolio included from their URLs and LinkedIn included only when its (optional) profile URL is filled in.
+
 - **Saved templates:** each entry in Resume Templates is a complete résumé variant (`content/resumes/template-1.json`, `template-2.json`, …). Create a new entry to save another variant, then turn on **Use for downloadable résumé** for exactly one template. The build generates `/resume.pdf` from the active entry.
 - **Extra sections:** the Extra sections list inside any template can add new sections to the left sidebar or right column (bullets or paragraphs) without code changes. Extra sections are appended at the end of the chosen column.
 - **Independence:** creating entries in the Resume Templates edits only the PDF. Changes to the website sections (Home, Experience, and so on) do not flow into the PDF unless the same change is made in the active résumé template.
