@@ -1,6 +1,6 @@
 {
   "templateName": "Default Resume",
-  "activeTemplate": false,
+  "activeTemplate": true,
   "header": {
     "name": "Ravi Roshan",
     "title": "Consultant -  Automation",
@@ -16,7 +16,7 @@
     "preset": "classic-blue",
     "sidebarColor": "#DBE6F2",
     "headingColor": "#14598A",
-    "nameFont": "bebas",
+    "nameFont": "oswald",
     "headingFont": "carlito",
     "bodyFont": "carlito",
     "nameSize": 38,
