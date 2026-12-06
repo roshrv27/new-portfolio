@@ -67,7 +67,7 @@ const requireList = (value, label) => {
 
 const validateResume = (resume, fileName) => {
   const header = resume.header || {};
-  for (const field of ["name", "title", "location", "email", "githubIntro", "githubUrl"]) {
+  for (const field of ["name", "title", "location", "email", "githubUrl"]) {
     requireField(header[field], `${fileName} · header.${field}`);
   }
 
@@ -182,7 +182,9 @@ const parseMarkup = (text, base = {}) => {
 const effectiveSize = (segment, size) => (segment.super ? size * 0.68 : segment.size || size);
 
 const segmentWidth = (fonts, segment, text, size) =>
-  fontForSegment(fonts, segment).widthOfTextAtSize(text, effectiveSize(segment, size));
+  segment.image
+    ? effectiveSize(segment, size) * 1.05
+    : fontForSegment(fonts, segment).widthOfTextAtSize(text, effectiveSize(segment, size));
 
 const splitLongWord = (fonts, segment, word, size, width) => {
   const parts = [];
@@ -440,7 +442,7 @@ const addLinkRefs = (doc, page, links) => {
   page.node.set(PDFName.of("Annots"), doc.context.obj(refs));
 };
 
-const drawColumn = (doc, page, fonts, entries, column, links, pinImage) => {
+const drawColumn = (doc, page, fonts, entries, column, links, icons) => {
   let y = TOP;
   let first = true;
   for (const entry of entries) {
@@ -468,9 +470,9 @@ const drawColumn = (doc, page, fonts, entries, column, links, pinImage) => {
     item.lines.forEach((line, lineIndex) => {
       const baselineTop = y + line.maxSize * 0.82;
       if (item.bulletText && lineIndex === 0) {
-        if (item.bulletText === "📍" && pinImage) {
+        if (item.bulletText === "📍" && icons?.pin) {
           const iconSize = 11.5;
-          page.drawImage(pinImage, {
+          page.drawImage(icons.pin, {
             x: baseX,
             y: PAGE_HEIGHT - (y + iconSize),
             width: iconSize,
@@ -497,6 +499,7 @@ const drawColumn = (doc, page, fonts, entries, column, links, pinImage) => {
           piece.segment.super ? "s" : "",
           piece.segment.emoji ? "e" : "",
           piece.segment.font || "",
+          piece.segment.image || "",
           piece.size,
           piece.segment.link || "",
           piece.segment.underline ? "u" : ""
@@ -510,14 +513,32 @@ const drawColumn = (doc, page, fonts, entries, column, links, pinImage) => {
       }
       let cursor = x;
       for (const run of runs) {
-        const font = fontForSegment(fonts, run.segment);
         const size = run.size;
+        if (run.segment.image && icons?.[run.segment.image]) {
+          const iconSize = size * 1.05;
+          const topOffset = Math.max(0, (line.height - iconSize) / 2);
+          page.drawImage(icons[run.segment.image], {
+            x: cursor,
+            y: PAGE_HEIGHT - (y + topOffset + iconSize),
+            width: iconSize,
+            height: iconSize
+          });
+          if (run.segment.link) {
+            links.push({
+              rect: [cursor, PAGE_HEIGHT - (y + line.height), cursor + iconSize, PAGE_HEIGHT - y],
+              url: run.segment.link
+            });
+          }
+          cursor += iconSize;
+          continue;
+        }
+        const font = fontForSegment(fonts, run.segment);
         const runWidth = font.widthOfTextAtSize(run.text, size);
         const baseline = baselineTop - (run.segment.super ? size * 0.42 : 0);
         const color = run.segment.color || item.color || COLORS.body;
-        if (run.segment.emoji && run.text.trim() === "📍" && pinImage) {
+        if (run.segment.emoji && run.text.trim() === "📍" && icons?.pin) {
           const iconSize = size * 1.05;
-          page.drawImage(pinImage, {
+          page.drawImage(icons.pin, {
             x: cursor,
             y: PAGE_HEIGHT - (y + iconSize),
             width: iconSize,
@@ -660,22 +681,43 @@ const buildRightItems = (fonts, resume) => {
   items.push(heading(fonts, labels.summary, { rightColumn: true }));
   items.push(textItem(fonts, resume.summary, { size: 10.2, leading: 1.5, spaceAfter: 12, keepWithNext: true }));
 
+  const showUrls = header.showLinkUrls === true;
+  const socialLine = (icon, platform, cleanLabel, url, spaceAfter) => {
+    const segments = [{ text: "\uE001", image: icon, link: url }];
+    if (showUrls) {
+      segments.push(
+        { text: ` ${platform}: `, link: url },
+        { text: url, color: COLORS.link, underline: true, link: url }
+      );
+    } else {
+      const label =
+        cleanLabel && String(cleanLabel).trim() ? String(cleanLabel).trim() : platform;
+      segments.push({ text: " ", link: url }, { text: label, link: url });
+    }
+    return textItem(fonts, segments, { size: 10.8, leading: 1.3, spaceAfter });
+  };
+
+  const socialIntro =
+    header.socialIntro && String(header.socialIntro).trim()
+      ? String(header.socialIntro).trim()
+      : "Connect with me on:";
   items.push(
-    textItem(
-      fonts,
-      [
-        { text: header.githubIntro },
-        { text: "\n" },
-        {
-          text: header.githubUrl,
-          color: COLORS.link,
-          underline: true,
-          link: header.githubUrl
-        }
-      ],
-      { size: 10.8, leading: 1.3, spaceAfter: 16 }
-    )
+    textItem(fonts, socialIntro, { size: 10.8, leading: 1.3, spaceAfter: 4, keepWithNext: true })
   );
+
+  const hasLinkedin = Boolean(header.linkedinUrl && String(header.linkedinUrl).trim());
+  const hasPortfolio = Boolean(header.portfolioUrl && String(header.portfolioUrl).trim());
+  items.push(
+    socialLine("github", "GitHub", header.githubIntro, header.githubUrl, hasLinkedin || hasPortfolio ? 4 : 16)
+  );
+  if (hasLinkedin) {
+    items.push(
+      socialLine("linkedin", "LinkedIn", header.linkedinIntro, header.linkedinUrl, hasPortfolio ? 4 : 16)
+    );
+  }
+  if (hasPortfolio) {
+    items.push(socialLine("globe", "Portfolio", header.portfolioIntro, header.portfolioUrl, 16));
+  }
 
   items.push(heading(fonts, labels.highlights, { rightColumn: true }));
   resume.highlights.forEach((item) =>
@@ -749,9 +791,14 @@ export const buildResumePdf = async ({ root, contentDir, distDir }) => {
   const { fileName, resume } = await loadActiveResume(contentDir);
   const doc = await PDFDocument.create();
   const fonts = await loadFonts(doc, root);
-  const pinImage = await doc.embedPng(
-    await readFile(path.join(root, "assets", "icons", "location-pin.png"))
-  );
+  const embedIcon = async (file) =>
+    doc.embedPng(await readFile(path.join(root, "assets", "icons", file)));
+  const icons = {
+    pin: await embedIcon("location-pin.png"),
+    github: await embedIcon("github.png"),
+    linkedin: await embedIcon("linkedin.png"),
+    globe: await embedIcon("globe.png")
+  };
 
   const leftItems = buildLeftItems(fonts, resume);
   const rightItems = buildRightItems(fonts, resume);
@@ -779,8 +826,8 @@ export const buildResumePdf = async ({ root, contentDir, distDir }) => {
       color: COLORS.sidebar
     });
     const links = [];
-    drawColumn(doc, page, fonts, leftPages[index] || [], LEFT, links, pinImage);
-    drawColumn(doc, page, fonts, rightPages[index] || [], RIGHT, links, pinImage);
+    drawColumn(doc, page, fonts, leftPages[index] || [], LEFT, links, icons);
+    drawColumn(doc, page, fonts, rightPages[index] || [], RIGHT, links, icons);
     addLinkRefs(doc, page, links);
   }
 

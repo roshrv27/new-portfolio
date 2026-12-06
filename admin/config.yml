@@ -654,6 +654,8 @@ collections:
     create: true
     identifier_field: templateName
     summary: "{{templateName}}"
+    bulk_edit:
+      fields: [templateName, activeTemplate]
     fields:
       - name: templateName
         label: Template name
@@ -691,14 +693,51 @@ collections:
             label: Email address
             widget: string
             required: true
-          - name: githubIntro
-            label: GitHub intro line
+          - name: socialIntro
+            label: Social links intro
             widget: string
-            required: true
+            required: false
+            default: "Connect with me on:"
+            hint: Optional. Printed above the GitHub, LinkedIn and Portfolio lines in the résumé.
           - name: githubUrl
             label: GitHub URL
             widget: string
             required: true
+          - name: githubIntro
+            label: GitHub link text
+            widget: string
+            required: false
+            default: Explore my GitHub
+            hint: Clickable text shown when web addresses are hidden. Ignored when Show web addresses is on.
+          - name: linkedinIntro
+            label: LinkedIn link text
+            widget: string
+            required: false
+            default: Connect on LinkedIn
+            hint: Clickable text shown when web addresses are hidden. Ignored when Show web addresses is on.
+          - name: linkedinUrl
+            label: LinkedIn profile URL
+            widget: string
+            required: false
+            hint: Optional. Leave blank to omit the LinkedIn line from the résumé.
+          - name: portfolioIntro
+            label: Portfolio link text
+            widget: string
+            required: false
+            default: Explore my portfolio
+            hint: Clickable text shown when web addresses are hidden. Ignored when Show web addresses is on.
+          - name: portfolioUrl
+            label: Portfolio URL
+            widget: string
+            required: false
+            default: https://roshrv.pages.dev/
+            hint: Optional. Leave blank to omit the portfolio line from the résumé.
+          - name: showLinkUrls
+            label: Show web addresses in résumé
+            widget: boolean
+            required: false
+            default: false
+            hint: "Off (recommended): small icon + clickable text only, one line each. On: also print each web address on its line."
       - name: labels
         label: Section headings
         widget: object
