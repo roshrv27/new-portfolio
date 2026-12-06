@@ -936,7 +936,7 @@ const buildRightItems = (fonts, resume, variant = "digital") => {
   }
   if (header.portfolioUrl && String(header.portfolioUrl).trim()) {
     socialLinks.push({
-      icon: "globe",
+      icon: "briefcase",
       label: "Portfolio",
       url: normalizeLink(header.portfolioUrl),
       displayUrl: displayUrl(header.portfolioUrl)
@@ -1065,7 +1065,7 @@ export const buildResumePdf = async ({ root, contentDir, distDir }) => {
     pin: await embedIcon("location-pin.png"),
     github: await embedIcon("github.png"),
     linkedin: await embedIcon("linkedin.png"),
-    globe: await embedIcon("globe.png")
+    briefcase: await embedIcon("briefcase.png")
   };
 
   const leftItems = buildLeftItems(fonts, resume);
