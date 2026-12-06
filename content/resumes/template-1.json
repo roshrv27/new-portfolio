@@ -3,7 +3,7 @@
   "activeTemplate": true,
   "header": {
     "name": "Ravi Roshan",
-    "title": "Quality Engineering Consultant",
+    "title": "Consultant -  Automation",
     "phone": "+91-7827140503",
     "location": "Greater Noida",
     "email": "roshan.rv27@gmail.com",
@@ -94,9 +94,9 @@
   ],
   "experience": [
     {
-      "role": "Consultant — Quality Engineering",
+      "role": "Consultant",
       "company": "Hitachi Digital Services",
-      "companyNote": "(formerly GlobalLogic)",
+      "companyNote": "",
       "location": "Greater Noida",
       "dateRange": "2022 – Present",
       "lines": [
