@@ -24,7 +24,7 @@ const PAGE_HEIGHT = 841.89;
 const TOP = 42;
 const BOTTOM = 804;
 const SIDEBAR = { x: 21, top: 26, width: 186, height: 790 };
-const LEFT = { x: 28, width: 166 };
+const LEFT = { x: 24, width: 170 };
 const NAME_BOX = { x: 24, width: 172 };
 const RIGHT = { x: 214, width: 353 };
 
