@@ -926,6 +926,7 @@ h4 {
 .avatar {
   display: grid;
   place-items: center;
+  overflow: hidden;
   width: 34px;
   height: 34px;
   flex: none;
@@ -936,6 +937,13 @@ h4 {
   font-size: 0.68rem;
   font-weight: 600;
   letter-spacing: 0.04em;
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 34%;
 }
 
 .float-copy {
@@ -1153,6 +1161,48 @@ h4 {
   border-radius: 50%;
   background: radial-gradient(circle, rgba(232, 155, 60, 0.32), transparent 68%);
   pointer-events: none;
+}
+
+.about-portrait {
+  position: relative;
+  margin: 0 0 24px;
+  overflow: hidden;
+  border-radius: calc(var(--radius-lg) - 10px);
+  aspect-ratio: 4 / 3;
+  background: var(--surface-2, var(--surface));
+}
+
+.about-portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 38%;
+}
+
+.about-portrait figcaption {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  padding: 46px 16px 14px;
+  background: linear-gradient(to top, rgba(43, 24, 49, 0.82), rgba(43, 24, 49, 0));
+  color: #fff6e5;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.about-portrait figcaption span:last-child {
+  opacity: 0.72;
+  text-align: right;
 }
 
 .panel-head {

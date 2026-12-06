@@ -19,7 +19,12 @@ Open `http://localhost:8000`.
 - `index.html` — page content, project artwork, and case-study dialogs
 - `styles.css` — layout, sunset palette, themes, and responsive styles
 - `script.js` — theme persistence, mobile navigation, clock, filters, dialogs, and contact form
+- `portrait.jpg` — portrait image (currently a sunset monogram placeholder)
 - `favicon.svg` — site icon
+
+## Portrait
+
+Replace `portrait.jpg` with your own photo, keeping the same filename so no code changes are needed. A landscape **4:3** image at **1200×900** or larger works best; the face should sit slightly above center because the image is cropped with `object-fit: cover`.
 
 ## Deploy
 
