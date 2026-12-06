@@ -277,10 +277,6 @@ body.nav-open .site-header {
   line-height: 1;
 }
 
-.brand-mark span {
-  opacity: 0.55;
-}
-
 .brand-text {
   display: flex;
   flex-direction: column;
