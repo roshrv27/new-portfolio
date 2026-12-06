@@ -948,7 +948,7 @@ const buildRightItems = (fonts, resume, variant = "digital") => {
       links: socialLinks,
       labelSize,
       urlSize: 8.5,
-      iconSize: labelSize * 1.2,
+      iconSize: 12.75,
       fontFamily: fontsChoice.heading,
       bodyFamily: fontsChoice.body,
       color: headingRgb,
