@@ -1,0 +1,13 @@
+<article class="work-item" data-tags="{{filterTags}}" data-reveal{{#revealDelay}} style="--delay: {{revealDelay}}ms"{{/revealDelay}}>
+  <button class="work-row" type="button" data-dialog-open="case-{{slug}}" aria-haspopup="dialog">
+    <span class="work-index">{{index}}</span>
+    <span class="work-main">
+      <span class="work-kicker">{{kicker}}</span>
+      <strong>{{title}}</strong>
+      <span class="work-sub">{{subtitle}}</span>
+      <span class="work-outcome"><span>Outcome</span> {{outcome}}</span>
+    </span>
+    <span class="work-meta"><span>{{metaLeft}}</span><span>{{metaRight}}</span></span>
+    <span class="work-open" aria-hidden="true">↗</span>
+  </button>
+</article>

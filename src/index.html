@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{seo.title}}</title>
+  <meta name="description" content="{{seo.description}}">
+  <link rel="canonical" href="{{site.url}}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{site.name}}">
+  <meta property="og:url" content="{{site.url}}">
+  <meta property="og:title" content="{{seo.ogTitle}}">
+  <meta property="og:description" content="{{seo.ogDescription}}">
+  <meta property="og:locale" content="{{seo.locale}}">
+  <meta property="og:image" content="{{seo.ogImageUrl}}">
+  <meta property="og:image:type" content="{{seo.ogImageType}}">
+  <meta property="og:image:width" content="{{seo.ogImageWidth}}">
+  <meta property="og:image:height" content="{{seo.ogImageHeight}}">
+  <meta property="og:image:alt" content="{{seo.ogImageAlt}}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{seo.ogTitle}}">
+  <meta name="twitter:description" content="{{seo.ogDescription}}">
+  <meta name="twitter:image" content="{{seo.ogImageUrl}}">
+  <meta name="twitter:image:alt" content="{{seo.ogImageAlt}}">
+  <meta name="theme-color" content="#080a0d">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var theme = "dark";
+      try {
+        var stored = localStorage.getItem("portfolio-v2-theme");
+        if (stored === "light" || stored === "dark") theme = stored;
+        else if (window.matchMedia("(prefers-color-scheme: light)").matches) theme = "light";
+      } catch (error) {}
+      root.setAttribute("data-theme", theme);
+      root.classList.add("js");
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" data-header>
+    <div class="header-inner">
+      <a class="brand" href="#home">
+        <span class="brand-mark" aria-hidden="true">{{site.monogram}}</span>
+        <span class="brand-text">{{site.name}}<small>{{site.brandSubline}}</small></span>
+      </a>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary">
+        <a href="#about"><span>01</span>About</a>
+        <a href="#capabilities"><span>02</span>Capabilities</a>
+        <a href="#work"><span>03</span>Work</a>
+        <a href="#experience"><span>04</span>Experience</a>
+        <a href="#contact"><span>05</span>Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light theme">
+          <svg class="theme-icon theme-icon--sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+          <svg class="theme-icon theme-icon--moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 14.1A8.3 8.3 0 0 1 9.9 4a8.4 8.4 0 1 0 10.1 10.1Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <a class="header-cta" href="#contact">Let's talk
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <div class="scroll-meter" aria-hidden="true"><span data-scroll-progress></span></div>
+  </header>
+  <div class="nav-scrim" data-nav-scrim hidden></div>
+
+  <main id="main">
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="hero-orbit" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="container">
+        <div class="hero-topline" data-reveal>
+          <p class="availability"><span class="signal-dot" aria-hidden="true"></span> {{home.availability}}</p>
+          <p class="hero-coords">{{site.coordinates}} <span>·</span> {{site.locationShort}}</p>
+        </div>
+
+        <div class="hero-layout">
+          <div class="hero-copy">
+            <p class="eyebrow" data-reveal style="--delay: 40ms">{{home.eyebrow}}</p>
+            <h1 id="hero-title" data-reveal style="--delay: 80ms">{{home.headline}} <span class="hero-accent">{{home.headlineAccent}}</span></h1>
+            <p class="hero-lede" data-reveal style="--delay: 150ms">{{{home.ledeHtml}}}</p>
+            <div class="hero-actions" data-reveal style="--delay: 220ms">
+              <a class="button" href="#work">{{home.primaryCtaLabel}}
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+              <a class="button button--ghost" href="#contact">{{home.secondaryCtaLabel}}</a>
+            </div>
+
+            <div class="hero-role" data-reveal style="--delay: 290ms">
+              <span class="hero-role-label">{{home.role.label}}</span>
+              <div class="hero-role-copy">
+                <strong>{{home.role.title}}</strong>
+                <span><span class="hero-role-company">{{home.role.company}}</span> <em>{{home.role.former}}</em></span>
+              </div>
+              <span class="hero-role-no" aria-hidden="true">01/</span>
+            </div>
+          </div>
+
+          <aside class="hero-visual" aria-label="Portrait and current focus" data-reveal style="--delay: 180ms">
+            <div class="portrait-shell">
+              <div class="portrait-head">
+                <span>{{home.portrait.figureLabel}}</span>
+                <span>{{home.portrait.nameLabel}}</span>
+                <span>{{home.portrait.yearLabel}}</span>
+              </div>
+              <div class="portrait-media">
+                <img src="{{home.portrait.image}}" alt="{{home.portrait.alt}}" width="{{home.portrait.width}}" height="{{home.portrait.height}}" fetchpriority="high" decoding="async">
+                <span class="portrait-cross portrait-cross--tl" aria-hidden="true"></span>
+                <span class="portrait-cross portrait-cross--br" aria-hidden="true"></span>
+              </div>
+              <div class="portrait-status">
+                <span class="status-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+                <div><small>{{home.portrait.statusLabel}}</small><strong>{{home.portrait.statusValue}}</strong></div>
+                <span class="portrait-plus" aria-hidden="true">+</span>
+              </div>
+              <div class="portrait-foot">
+                <span>{{home.portrait.tagLeft}}</span>
+                <span>{{home.portrait.tagRight}}</span>
+              </div>
+            </div>
+            <div class="visual-note">
+              <span aria-hidden="true">Q</span>
+              <p>{{home.portrait.noteTop}}<br>{{home.portrait.noteBottom}}</p>
+            </div>
+          </aside>
+        </div>
+
+        <div class="hero-bottom" data-reveal style="--delay: 340ms">
+          <div class="hero-stats" role="group" aria-label="Career at a glance">
+            {{#home.stats}}<div><strong>{{value}}</strong><span>{{label}}</span></div>{{/home.stats}}
+          </div>
+          <a class="scroll-link" href="#about">{{home.scrollLabel}}
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v11M3.5 9 8 13.5 12.5 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <div class="signal-strip" aria-hidden="true">
+      <div class="signal-track">
+        {{#home.marquee}}<span>{{.}}</span><i>+</i>{{/home.marquee}}
+        {{#home.marquee}}<span>{{.}}</span><i>+</i>{{/home.marquee}}
+      </div>
+    </div>
+
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <p class="section-index"><span>01</span> About</p>
+          <h2 class="section-title" id="about-title">{{about.heading}} <span>{{about.headingAccent}}</span></h2>
+          <p class="section-intro">{{about.intro}}</p>
+        </header>
+
+        <div class="about-grid">
+          <div class="about-story" data-reveal>
+            {{#about.story}}<p{{#isLead}} class="about-lead"{{/isLead}}>{{{textHtml}}}</p>{{/about.story}}
+            <blockquote class="about-quote">
+              <p>{{{about.quoteHtml}}}</p>
+            </blockquote>
+          </div>
+
+          <aside class="profile-card" aria-label="Profile at a glance" data-reveal style="--delay: 100ms">
+            <div class="profile-head">
+              <span>{{about.profile.label}}</span>
+              <span class="signal-dot" aria-hidden="true"></span>
+            </div>
+            <dl class="profile-facts">
+              {{#about.profile.facts}}<div><dt>{{label}}</dt><dd>{{value}}{{#note}} <span>{{note}}</span>{{/note}}</dd></div>{{/about.profile.facts}}
+            </dl>
+            <a class="profile-link" href="#contact">{{about.profile.linkLabel}}
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </aside>
+        </div>
+
+        <div class="operating-model" data-reveal>
+          <p class="operating-label">{{about.operatingModel.label}}</p>
+          <ol>
+            {{#about.operatingModel.steps}}<li><span>{{index}}</span><strong>{{title}}</strong><p>{{text}}</p></li>{{/about.operatingModel.steps}}
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--line" id="capabilities" aria-labelledby="capabilities-title">
+      <div class="container">
+        <header class="section-head section-head--split" data-reveal>
+          <div>
+            <p class="section-index"><span>02</span> Capabilities</p>
+            <h2 class="section-title" id="capabilities-title">{{capabilities.heading}} <span>{{capabilities.headingAccent}}</span></h2>
+          </div>
+          <p class="section-intro">{{capabilities.intro}}</p>
+        </header>
+
+        <div class="capability-grid">
+          {{#capabilities.items}}
+          <article class="capability" data-reveal{{#delay}} style="--delay: {{delay}}ms"{{/delay}}>
+            <div class="capability-top">
+              <span class="capability-no">{{index}}</span>
+              <span class="capability-tag">{{tag}}</span>
+            </div>
+            <h3>{{title}}</h3>
+            <p>{{description}}</p>
+            <ul class="tag-list" aria-label="{{title}} skills">
+              {{#skills}}<li>{{.}}</li>{{/skills}}
+            </ul>
+          </article>
+          {{/capabilities.items}}
+        </div>
+
+        <div class="certification" data-reveal>
+          <div class="certification-title">
+            <p class="mono-label">{{capabilities.certification.label}}</p>
+            <h3>{{capabilities.certification.title}}</h3>
+          </div>
+          <span class="status-pill">{{capabilities.certification.status}}</span>
+          <p>{{capabilities.certification.description}}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="work" aria-labelledby="work-title">
+      <div class="container">
+        <header class="section-head section-head--split" data-reveal>
+          <div>
+            <p class="section-index"><span>03</span> Selected work</p>
+            <h2 class="section-title" id="work-title">{{work.heading}} <span>{{work.headingAccent}}</span></h2>
+          </div>
+          <p class="section-intro">{{work.intro}}</p>
+        </header>
+
+        <div class="work-toolbar" data-reveal>
+          <div class="filters" data-filters role="group" aria-label="Filter selected work by capability">
+            {{#work.filters}}<button class="filter{{#active}} is-active{{/active}}" type="button" data-filter="{{id}}" aria-pressed="{{pressed}}" aria-controls="work-list">{{label}} <span data-filter-count>{{count}}</span></button>{{/work.filters}}
+          </div>
+          <p class="work-count" data-work-count>{{work.totalLabel}}</p>
+          <p class="sr-only" role="status" data-filter-status></p>
+        </div>
+
+        <div class="work-list" id="work-list" data-work-list>
+          {{#work.items}}
+          {{> work-item}}
+          {{/work.items}}
+        </div>
+        <p class="work-empty" data-work-empty hidden>{{work.emptyText}} <button type="button" data-filter-reset>{{work.emptyAction}}</button></p>
+        <p class="work-note">{{work.note}}</p>
+      </div>
+
+      {{#work.items}}
+      {{> work-dialog}}
+      {{/work.items}}
+    </section>
+
+    <section class="section section--line" id="experience" aria-labelledby="experience-title">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <p class="section-index"><span>04</span> Experience</p>
+          <h2 class="section-title" id="experience-title">{{experience.heading}} <span>{{experience.headingAccent}}</span></h2>
+          <p class="section-intro">{{experience.intro}}</p>
+        </header>
+
+        <div class="career-layout">
+          <ol class="career">
+            {{#experience.roles}}
+            {{> career-item}}
+            {{/experience.roles}}
+          </ol>
+
+          <aside class="career-aside" aria-label="Credentials and recognition">
+            <div class="credentials-card" data-reveal>
+              <p class="mono-label">{{experience.credentials.label}}</p>
+              <h3>{{experience.credentials.title}}</h3>
+              <ul class="credentials-list">
+                {{#experience.credentials.items}}<li><span>{{type}}</span><p>{{text}}</p></li>{{/experience.credentials.items}}
+              </ul>
+              <a class="button button--ghost button--full" href="{{experience.resumeHref}}">{{experience.credentials.resumeLabel}}
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+            </div>
+            <div class="career-note" data-reveal style="--delay: 80ms">
+              <span aria-hidden="true">“</span>
+              <p>{{experience.note}}</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--contact" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="contact-shell" data-reveal>
+          <div class="contact-copy">
+            <p class="section-index"><span>05</span> Contact</p>
+            <h2 id="contact-title">{{contact.heading}} <span>{{contact.headingAccent}}</span></h2>
+            <p class="contact-lede">{{contact.intro}}</p>
+            <a class="contact-email" href="mailto:{{site.email}}">{{site.email}}
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <dl class="contact-meta">
+              {{#contact.meta}}<div><dt>{{label}}</dt><dd>{{#url}}<a href="{{url}}" target="_blank" rel="noreferrer noopener">{{linkLabel}}</a>{{/url}}{{^url}}{{value}}{{/url}}</dd></div>{{/contact.meta}}
+            </dl>
+          </div>
+
+          <form class="contact-form" data-contact-form data-contact-email="{{site.email}}" data-contact-subject="{{contact.form.subjectPrefix}}" data-form-message="{{contact.form.statusMessage}}">
+            <div class="form-head">
+              <p>{{contact.form.heading}}</p>
+              <span class="signal-dot" aria-hidden="true"></span>
+            </div>
+            <div class="field">
+              <label for="name">{{contact.form.nameLabel}}</label>
+              <input id="name" name="name" type="text" autocomplete="name" placeholder="{{contact.form.namePlaceholder}}" required>
+            </div>
+            <div class="field">
+              <label for="email">{{contact.form.emailLabel}}</label>
+              <input id="email" name="email" type="email" autocomplete="email" placeholder="{{contact.form.emailPlaceholder}}" required>
+            </div>
+            <div class="field">
+              <label for="message">{{contact.form.messageLabel}}</label>
+              <textarea id="message" name="message" rows="4" placeholder="{{contact.form.messagePlaceholder}}" required></textarea>
+            </div>
+            <button class="button button--dark" type="submit">{{contact.form.submitLabel}}
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <p class="form-status" data-form-status role="status"></p>
+            <p class="form-note">{{contact.form.note}}</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-main">
+        <a class="brand brand--footer" href="#home">
+          <span class="brand-mark" aria-hidden="true">{{site.monogram}}</span>
+          <span class="brand-text">{{site.name}}<small>{{site.brandSubline}}</small></span>
+        </a>
+        <p>{{contact.footer.tagline}}</p>
+        <a class="footer-top-link" href="#home">{{contact.footer.backToTop}} <span aria-hidden="true">↑</span></a>
+      </div>
+      <div class="footer-base">
+        <p>© <span data-year>{{year}}</span> {{site.name}}</p>
+        <p>{{contact.footer.location}}</p>
+        <p>{{contact.footer.credit}}</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/script.js" defer></script>
+</body>
+</html>

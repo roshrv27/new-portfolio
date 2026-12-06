@@ -206,15 +206,11 @@
   const filterStatus = document.querySelector("[data-filter-status]");
   const workEmpty = document.querySelector("[data-work-empty]");
   const filterReset = document.querySelector("[data-filter-reset]");
-  const filterAliases = { ai: ["ai", "automation"] };
 
   function itemMatchesFilter(item, name) {
     if (name === "all") return true;
     const tags = (item.getAttribute("data-tags") || "").split(/\s+/);
-    const wanted = filterAliases[name] || [name];
-    return wanted.some(function (tag) {
-      return tags.indexOf(tag) !== -1;
-    });
+    return tags.indexOf(name) !== -1;
   }
 
   function countMatches(name) {
@@ -333,17 +329,23 @@
       const name = String(data.get("name") || "").trim();
       const email = String(data.get("email") || "").trim();
       const message = String(data.get("message") || "").trim();
-      const subject = "Project enquiry — " + name;
+      const recipient = contactForm.getAttribute("data-contact-email") || "roshan.rv27@gmail.com";
+      const prefix = contactForm.getAttribute("data-contact-subject") || "";
+      const subject = prefix ? prefix + " — " + name : name;
       const bodyText =
         "Hi Ravi,\n\n" + message + "\n\nFrom: " + name + " <" + email + ">";
       const href =
-        "mailto:roshan.rv27@gmail.com?subject=" +
+        "mailto:" +
+        recipient +
+        "?subject=" +
         encodeURIComponent(subject) +
         "&body=" +
         encodeURIComponent(bodyText);
 
       if (formStatus) {
-        formStatus.textContent = "Opening your email app with the brief ready to send…";
+        formStatus.textContent =
+          contactForm.getAttribute("data-form-message") ||
+          "Opening your email app with the brief ready to send…";
       }
 
       window.location.href = href;

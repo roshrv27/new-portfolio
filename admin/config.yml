@@ -1,0 +1,645 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+
+# Replace the base_url below with the Sveltia CMS Authenticator Worker URL
+# after it has been deployed. See docs/cms-setup.md.
+backend:
+  name: github
+  repo: roshrv27/new-portfolio
+  branch: main
+  base_url: https://roshrv-cms-auth.YOUR-SUBDOMAIN.workers.dev
+
+app_title: Ravi Roshan — Content
+site_url: https://roshrv.pages.dev
+display_url: https://roshrv.pages.dev
+logo:
+  src: /favicon.svg
+
+media_folder: media
+public_folder: /media
+
+collections:
+  - name: portfolio
+    label: Portfolio
+    icon: folder
+    files:
+      # ── Page content ──────────────────────────────────────────────────────────
+      - name: home
+        label: Home
+        file: content/home.json
+        icon: home
+        fields:
+          - name: availability
+            label: Status line
+            widget: string
+            hint: Shown next to the pulsing dot at the top of the hero.
+          - name: eyebrow
+            label: Eyebrow
+            widget: string
+            hint: The small line above the headline.
+          - name: headline
+            label: Headline
+            widget: string
+          - name: headlineAccent
+            label: Headline highlight
+            widget: string
+            hint: The highlighted phrase that completes the headline.
+          - name: lede
+            label: Introduction
+            widget: text
+            hint: "Supports **bold** and *italic* inline formatting."
+          - name: primaryCtaLabel
+            label: Primary button
+            widget: string
+          - name: secondaryCtaLabel
+            label: Secondary button
+            widget: string
+          - name: role
+            label: Current role
+            widget: object
+            fields:
+              - name: label
+                label: Small label
+                widget: string
+              - name: title
+                label: Job title
+                widget: string
+              - name: company
+                label: Company
+                widget: string
+                hint: Shown in green.
+              - name: former
+                label: Former company note
+                widget: string
+                hint: Shown in grey next to the company.
+          - name: portrait
+            label: Portrait
+            widget: object
+            fields:
+              - name: image
+                label: Image
+                widget: image
+                choose_url: false
+                hint: Landscape crop, ideally 1200 × 900 px. The build reads the real dimensions.
+              - name: alt
+                label: Alt text
+                widget: string
+              - name: figureLabel
+                label: Figure label
+                widget: string
+              - name: nameLabel
+                label: Name label
+                widget: string
+              - name: yearLabel
+                label: Year label
+                widget: string
+              - name: statusLabel
+                label: Status label
+                widget: string
+              - name: statusValue
+                label: Status value
+                widget: string
+              - name: tagLeft
+                label: Footer tag (left)
+                widget: string
+              - name: tagRight
+                label: Footer tag (right)
+                widget: string
+              - name: noteTop
+                label: Note (first line)
+                widget: string
+              - name: noteBottom
+                label: Note (second line)
+                widget: string
+          - name: stats
+            label: Career stats
+            label_singular: Stat
+            widget: list
+            summary: "{{value}} — {{label}}"
+            fields:
+              - name: value
+                label: Value
+                widget: string
+              - name: label
+                label: Label
+                widget: string
+          - name: scrollLabel
+            label: Scroll link
+            widget: string
+          - name: marquee
+            label: Signal strip
+            label_singular: Signal
+            widget: list
+            hint: The scrolling strip of capabilities below the hero.
+            field:
+              name: signal
+              label: Signal
+              widget: string
+
+      - name: about
+        label: About
+        file: content/about.json
+        icon: person
+        fields:
+          - name: heading
+            label: Heading
+            widget: string
+          - name: headingAccent
+            label: Heading highlight
+            widget: string
+          - name: intro
+            label: Introduction
+            widget: text
+          - name: story
+            label: Story paragraphs
+            label_singular: Paragraph
+            widget: list
+            summary: "{{paragraph}}"
+            field:
+              name: paragraph
+              label: Paragraph
+              widget: text
+              hint: "Supports **bold** and *italic* inline formatting."
+          - name: quote
+            label: Pull quote
+            widget: text
+            hint: "Surround a word with *asterisks* to italicise it."
+          - name: profile
+            label: Profile card
+            widget: object
+            fields:
+              - name: label
+                label: Card label
+                widget: string
+              - name: facts
+                label: Facts
+                label_singular: Fact
+                widget: list
+                summary: "{{label}} — {{value}}"
+                fields:
+                  - name: label
+                    label: Label
+                    widget: string
+                  - name: value
+                    label: Value
+                    widget: string
+                  - name: note
+                    label: Note
+                    widget: string
+                    required: false
+                    hint: Optional grey note after the value, e.g. “(formerly GlobalLogic)”.
+              - name: linkLabel
+                label: Link label
+                widget: string
+          - name: operatingModel
+            label: Operating model
+            widget: object
+            fields:
+              - name: label
+                label: Section label
+                widget: string
+              - name: steps
+                label: Steps
+                label_singular: Step
+                widget: list
+                summary: "{{title}}"
+                fields:
+                  - name: title
+                    label: Title
+                    widget: string
+                  - name: text
+                    label: Description
+                    widget: text
+
+      - name: capabilities
+        label: Capabilities
+        file: content/capabilities.json
+        icon: build
+        fields:
+          - name: heading
+            label: Heading
+            widget: string
+          - name: headingAccent
+            label: Heading highlight
+            widget: string
+          - name: intro
+            label: Introduction
+            widget: text
+          - name: items
+            label: Capability cards
+            label_singular: Capability
+            widget: list
+            summary: "{{title}}"
+            fields:
+              - name: tag
+                label: Tag
+                widget: string
+              - name: title
+                label: Title
+                widget: string
+              - name: description
+                label: Description
+                widget: text
+              - name: skills
+                label: Skills
+                label_singular: Skill
+                widget: list
+                field:
+                  name: skill
+                  label: Skill
+                  widget: string
+          - name: certification
+            label: Learning track
+            widget: object
+            fields:
+              - name: label
+                label: Small label
+                widget: string
+              - name: title
+                label: Certification
+                widget: string
+              - name: status
+                label: Status
+                widget: string
+                hint: Keep this accurate, e.g. “In progress”.
+              - name: description
+                label: Description
+                widget: text
+                hint: Be explicit if the certification is not yet completed.
+
+      - name: work
+        label: Selected work
+        file: content/work.json
+        icon: work
+        fields:
+          - name: heading
+            label: Heading
+            widget: string
+          - name: headingAccent
+            label: Heading highlight
+            widget: string
+          - name: intro
+            label: Introduction
+            widget: text
+          - name: filterLabels
+            label: Filter labels
+            widget: object
+            hint: The filter buttons above the work list. Filter IDs stay fixed.
+            fields:
+              - name: all
+                label: All work
+                widget: string
+              - name: cloud
+                label: Cloud
+                widget: string
+              - name: ai
+                label: AI + automation
+                widget: string
+              - name: leadership
+                label: Leadership
+                widget: string
+          - name: items
+            label: Engagements
+            label_singular: Engagement
+            widget: list
+            summary: "{{title}}"
+            fields:
+              - name: kicker
+                label: Kicker
+                widget: string
+                hint: Small line above the title, e.g. “Flagship / Cloud migration”.
+              - name: title
+                label: Title
+                widget: string
+                hint: The title also controls the case-study dialog ID, so avoid changing it unnecessarily.
+              - name: subtitle
+                label: Subtitle
+                widget: string
+              - name: outcome
+                label: Outcome
+                widget: string
+                hint: Shown on the card before the case study is opened.
+              - name: metaLeft
+                label: Meta (left)
+                widget: string
+              - name: metaRight
+                label: Meta (right)
+                widget: string
+              - name: filters
+                label: Filters
+                widget: select
+                multiple: true
+                min: 1
+                options:
+                  - label: Cloud
+                    value: cloud
+                  - label: AI + automation
+                    value: ai
+                  - label: Leadership
+                    value: leadership
+                hint: Choose every track this engagement belongs to.
+              - name: dialog
+                label: Case study dialog
+                widget: object
+                fields:
+                  - name: eyebrow
+                    label: Eyebrow
+                    widget: string
+                  - name: summary
+                    label: Summary
+                    widget: text
+                  - name: facts
+                    label: Facts
+                    label_singular: Fact
+                    widget: list
+                    summary: "{{label}} — {{value}}"
+                    fields:
+                      - name: label
+                        label: Label
+                        widget: string
+                      - name: value
+                        label: Value
+                        widget: string
+                  - name: situation
+                    label: The situation
+                    widget: text
+                    hint: "Supports **bold** and *italic* inline formatting."
+                  - name: changes
+                    label: What I changed
+                    label_singular: Change
+                    widget: list
+                    summary: "{{change}}"
+                    field:
+                      name: change
+                      label: Change
+                      widget: text
+                      hint: "Supports **bold** and *italic* inline formatting."
+                  - name: outcome
+                    label: Outcome
+                    widget: text
+                    hint: "Supports **bold** and *italic* inline formatting."
+                  - name: footer
+                    label: Footer
+                    widget: string
+                  - name: ctaLabel
+                    label: Contact link
+                    widget: string
+          - name: emptyText
+            label: Empty state text
+            widget: string
+          - name: emptyAction
+            label: Empty state button
+            widget: string
+          - name: note
+            label: Footnote
+            widget: string
+
+      - name: experience
+        label: Experience
+        file: content/experience.json
+        icon: timeline
+        fields:
+          - name: heading
+            label: Heading
+            widget: string
+          - name: headingAccent
+            label: Heading highlight
+            widget: string
+          - name: intro
+            label: Introduction
+            widget: text
+          - name: roles
+            label: Roles
+            label_singular: Role
+            widget: list
+            summary: "{{title}} — {{company}}"
+            fields:
+              - name: current
+                label: Current role
+                widget: boolean
+                default: false
+                hint: Turn this on for one role only. It adds the “Current” marker.
+              - name: title
+                label: Job title
+                widget: string
+              - name: company
+                label: Company
+                widget: string
+              - name: companyNote
+                label: Company note
+                widget: string
+                hint: Location or former-company note shown after the company.
+              - name: date
+                label: Dates
+                widget: string
+              - name: summary
+                label: Summary
+                widget: text
+              - name: highlights
+                label: Highlights
+                label_singular: Highlight
+                widget: list
+                summary: "{{highlight}}"
+                field:
+                  name: highlight
+                  label: Highlight
+                  widget: text
+                  hint: "Supports **bold** and *italic* inline formatting."
+              - name: skills
+                label: Skill tags
+                label_singular: Skill
+                widget: list
+                required: false
+                field:
+                  name: skill
+                  label: Skill
+                  widget: string
+          - name: credentials
+            label: Credentials card
+            widget: object
+            fields:
+              - name: label
+                label: Card label
+                widget: string
+              - name: title
+                label: Card title
+                widget: string
+              - name: items
+                label: Credentials
+                label_singular: Credential
+                widget: list
+                summary: "{{type}} — {{text}}"
+                fields:
+                  - name: type
+                    label: Type
+                    widget: string
+                    hint: e.g. Certified, Awarded, Ranked, In progress.
+                  - name: text
+                    label: Text
+                    widget: string
+              - name: resumeLabel
+                label: Résumé button
+                widget: string
+          - name: note
+            label: Closing note
+            widget: text
+
+      - name: contact
+        label: Contact
+        file: content/contact.json
+        icon: mail
+        fields:
+          - name: heading
+            label: Heading
+            widget: string
+          - name: headingAccent
+            label: Heading highlight
+            widget: string
+          - name: intro
+            label: Introduction
+            widget: text
+          - name: meta
+            label: Contact details
+            label_singular: Detail
+            widget: list
+            summary: "{{label}} — {{value}}{{linkLabel}}"
+            hint: For the GitHub row, leave “Value” empty and fill in the URL and link label.
+            fields:
+              - name: label
+                label: Label
+                widget: string
+              - name: value
+                label: Value
+                widget: string
+                required: false
+              - name: linkLabel
+                label: Link label
+                widget: string
+                required: false
+              - name: url
+                label: URL
+                widget: string
+                required: false
+          - name: form
+            label: Contact form
+            widget: object
+            fields:
+              - name: heading
+                label: Form heading
+                widget: string
+              - name: nameLabel
+                label: Name label
+                widget: string
+              - name: namePlaceholder
+                label: Name placeholder
+                widget: string
+              - name: emailLabel
+                label: Email label
+                widget: string
+              - name: emailPlaceholder
+                label: Email placeholder
+                widget: string
+              - name: messageLabel
+                label: Message label
+                widget: string
+              - name: messagePlaceholder
+                label: Message placeholder
+                widget: string
+              - name: submitLabel
+                label: Submit button
+                widget: string
+              - name: subjectPrefix
+                label: Email subject prefix
+                widget: string
+                hint: The visitor's name is appended to this subject.
+              - name: statusMessage
+                label: Sending message
+                widget: string
+              - name: note
+                label: Privacy note
+                widget: text
+          - name: footer
+            label: Footer
+            widget: object
+            fields:
+              - name: tagline
+                label: Tagline
+                widget: string
+              - name: backToTop
+                label: Back-to-top label
+                widget: string
+              - name: location
+                label: Location line
+                widget: string
+              - name: credit
+                label: Credit line
+                widget: string
+
+      # ── Technical settings ────────────────────────────────────────────────────
+      - name: site
+        label: Site settings
+        file: content/site.json
+        icon: settings
+        fields:
+          - name: name
+            label: Name
+            widget: string
+          - name: monogram
+            label: Monogram
+            widget: string
+            hint: The two-letter brand mark, e.g. RR.
+          - name: brandSubline
+            label: Brand subline
+            widget: string
+          - name: url
+            label: Canonical URL
+            widget: string
+            pattern: ['^https://.+/$', 'Use a full URL ending with a slash.']
+            hint: Must end with a slash.
+          - name: email
+            label: Email address
+            widget: string
+            hint: Used by the contact links, form and résumé request.
+          - name: location
+            label: Location
+            widget: string
+          - name: locationShort
+            label: Short location
+            widget: string
+          - name: coordinates
+            label: Coordinates
+            widget: string
+          - name: timezone
+            label: Time zone
+            widget: string
+          - name: github
+            label: GitHub URL
+            widget: string
+          - name: seo
+            label: Search & social
+            widget: object
+            fields:
+              - name: title
+                label: Browser tab / search title
+                widget: string
+              - name: description
+                label: Search description
+                widget: text
+                hint: Around 155 characters works best.
+              - name: ogTitle
+                label: Social title
+                widget: string
+              - name: ogDescription
+                label: Social description
+                widget: text
+              - name: ogImage
+                label: Social sharing image
+                widget: image
+                choose_url: false
+                hint: Used by Open Graph and Twitter cards. 1200 × 630 px.
+              - name: ogImageAlt
+                label: Social image alt text
+                widget: string
+              - name: locale
+                label: Locale
+                widget: hidden
+                default: en_GB

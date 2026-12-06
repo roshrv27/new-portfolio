@@ -1,0 +1,91 @@
+{
+  "heading": "More than a decade of turning change into",
+  "headingAccent": "confidence.",
+  "intro": "From energy and pensions to banking, automotive and cloud — each role added another layer to how I lead quality.",
+  "roles": [
+    {
+      "current": true,
+      "title": "Consultant — Quality Engineering",
+      "company": "Hitachi Digital Services",
+      "companyNote": "(formerly GlobalLogic)",
+      "date": "2022 — Present",
+      "summary": "Leading quality engineering on a US industrial and automotive programme, with a team of 14 SDETs and a mandate to de-risk a phased legacy-to-cloud migration.",
+      "highlights": [
+        "Lead a team of 14 SDETs across integration assurance, automation and release readiness.",
+        "Own the integration test strategy for on-premises ↔ cloud workflows — risk mapping, validation design, automated evidence and sign-off.",
+        "Architect Playwright automation with AI-assisted test design and triage, with human review built into the workflow.",
+        "Partner with application, cloud and data teams to prove service contracts, data integrity and downstream behaviour before cutover.",
+        "Set the team's operating rhythm: standards, ownership and evidence-based release decisions."
+      ],
+      "skills": [
+        "Playwright",
+        "AI-assisted QA",
+        "Cloud integration",
+        "Team leadership"
+      ]
+    },
+    {
+      "current": false,
+      "title": "Senior Test Engineer",
+      "company": "Coforge",
+      "companyNote": "Greater Noida, India",
+      "date": "2021 — 2022",
+      "summary": "Led a 6-SDET automation team on the SEI banking and finance programme, defining the framework standards and CI/CD practices that kept delivery predictable.",
+      "highlights": [
+        "Built Python and FastAPI automation for complex financial workflows.",
+        "Owned hiring, onboarding and mentoring for the QA capability."
+      ],
+      "skills": []
+    },
+    {
+      "current": false,
+      "title": "Senior Test Analyst",
+      "company": "Bravura Solutions",
+      "companyNote": "Gurugram, India",
+      "date": "2015 — 2021",
+      "summary": "Grew from automation tester to team lead across superannuation and pension products for an Australia-based banking platform.",
+      "highlights": [
+        "Led a 4-SDET automation team on a major AU delivery.",
+        "Automated end-to-end product lifecycles and mentored new joiners."
+      ],
+      "skills": []
+    },
+    {
+      "current": false,
+      "title": "Project Engineer",
+      "company": "Wipro Technologies",
+      "companyNote": "Greater Noida, India",
+      "date": "2012 — 2015",
+      "summary": "Started in energy and utilities on an Agile delivery team, learning how quality works when requirements keep moving.",
+      "highlights": [
+        "Earned a company feather-in-the-cap for a smoke-test automation proof of concept.",
+        "Received the Topper's Award in the training batch."
+      ],
+      "skills": []
+    }
+  ],
+  "credentials": {
+    "label": "Signals / 04",
+    "title": "Credentials & recognition",
+    "items": [
+      {
+        "type": "Certified",
+        "text": "Google Cloud Associate Cloud Engineer · ISTQB Foundation"
+      },
+      {
+        "type": "Awarded",
+        "text": "Wipro Topper's Award · 2× Bravo Awards"
+      },
+      {
+        "type": "Ranked",
+        "text": "National Cyber Olympiad — State Rank 3, AIR 31"
+      },
+      {
+        "type": "In progress",
+        "text": "Claude Certified Architect — Foundations & Professional"
+      }
+    ],
+    "resumeLabel": "Request my résumé"
+  },
+  "note": "The best quality system is the one the team keeps using when the deadline gets real."
+}

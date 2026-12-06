@@ -1,0 +1,18 @@
+{
+  "name": "ravi-roshan-portfolio",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Ravi Roshan's quality engineering portfolio with a Git-backed CMS.",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "preview": "python3 -m http.server 8125 --directory dist"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "image-size": "^2.3.0",
+    "mustache": "4.2.0"
+  }
+}

@@ -3,4 +3,5 @@
 .wrangler/
 .vercel/
 node_modules/
+dist/
 roshrv-pages.zip

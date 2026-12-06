@@ -1,0 +1,40 @@
+{
+  "heading": "Have a system that needs to become",
+  "headingAccent": "releasable?",
+  "intro": "If you're planning a migration, untangling integration risk, or trying to make automation useful again, I'd like to hear what you're up against.",
+  "meta": [
+    {
+      "label": "Based in",
+      "value": "Greater Noida, India"
+    },
+    {
+      "label": "Working",
+      "value": "IST · globally"
+    },
+    {
+      "label": "Find me",
+      "value": "",
+      "linkLabel": "GitHub ↗",
+      "url": "https://github.com/roshrv27"
+    }
+  ],
+  "form": {
+    "heading": "Start a conversation",
+    "nameLabel": "Your name",
+    "namePlaceholder": "Your name",
+    "emailLabel": "Email",
+    "emailPlaceholder": "you@company.com",
+    "messageLabel": "What are you working on?",
+    "messagePlaceholder": "The system, the risk, and what you'd like to improve…",
+    "submitLabel": "Send the brief",
+    "subjectPrefix": "Project enquiry",
+    "statusMessage": "Opening your email app with the brief ready to send…",
+    "note": "This opens your email app with the note ready to send. Nothing is stored on this site."
+  },
+  "footer": {
+    "tagline": "Quality engineering for complex, high-stakes change.",
+    "backToTop": "Back to top",
+    "location": "Greater Noida, IN · IST",
+    "credit": "Designed with intent. Built without a framework."
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "heading": "Senior enough to own the strategy.",
+  "headingAccent": "Hands-on enough to find the failure.",
+  "intro": "I work where complex change becomes release risk — and make that risk visible, testable and manageable.",
+  "story": [
+    "For more than a decade, I've led quality engineering across banking, pensions, automotive, energy and enterprise platforms. My work sits between architecture, delivery and release — translating complex systems into a test strategy people can act on.",
+    "Today, as a consultant at **Hitachi Digital Services** (formerly GlobalLogic), I lead a team of 14 SDETs supporting a large legacy-to-cloud migration. I own integration quality across on-premises and cloud workflows: risk mapping, test design, automated validation and release readiness. I also build **Playwright automation with AI** — using it to accelerate test design, generation, triage and maintenance without handing over engineering judgement.",
+    "I still read the failures, review the framework and stay close to the code. That is how a senior quality leader keeps the strategy honest."
+  ],
+  "quote": "A release should never depend on confidence in a status deck. It should depend on *evidence.*",
+  "profile": {
+    "label": "PROFILE / 001",
+    "facts": [
+      {
+        "label": "Role",
+        "value": "Consultant — Quality Engineering"
+      },
+      {
+        "label": "Company",
+        "value": "Hitachi Digital Services",
+        "note": "(formerly GlobalLogic)"
+      },
+      {
+        "label": "Team",
+        "value": "14 SDETs"
+      },
+      {
+        "label": "Current focus",
+        "value": "Playwright + AI automation"
+      },
+      {
+        "label": "Programme",
+        "value": "Legacy-to-cloud integration assurance"
+      },
+      {
+        "label": "Based",
+        "value": "Greater Noida, India"
+      }
+    ],
+    "linkLabel": "Let's compare notes"
+  },
+  "operatingModel": {
+    "label": "Operating model",
+    "steps": [
+      {
+        "title": "Map the risk.",
+        "text": "Start with the workflows, dependencies and failure modes that matter — not a test-case count."
+      },
+      {
+        "title": "Automate the evidence.",
+        "text": "Build fast, maintainable checks that tell the team what is true before a release."
+      },
+      {
+        "title": "Multiply the team.",
+        "text": "Set standards, grow senior thinking and create a system that does not depend on one person."
+      },
+      {
+        "title": "Keep judgement in the loop.",
+        "text": "Use AI to compress the routine work, never to replace the SDET's final call."
+      }
+    ]
+  }
+}

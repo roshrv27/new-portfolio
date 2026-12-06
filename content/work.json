@@ -1,0 +1,148 @@
+{
+  "heading": "Work measured in",
+  "headingAccent": "risk removed.",
+  "intro": "A closer look at the programmes where quality strategy, automation and leadership had to work together.",
+  "filterLabels": {
+    "all": "All work",
+    "cloud": "Cloud",
+    "ai": "AI + automation",
+    "leadership": "Leadership"
+  },
+  "items": [
+    {
+      "kicker": "Flagship / Cloud migration",
+      "title": "Cloud Bridge",
+      "subtitle": "Integration assurance across the on-premises → cloud seam",
+      "outcome": "Evidence-led release gates across every cutover wave",
+      "metaLeft": "14 SDETs",
+      "metaRight": "Playwright + AI",
+      "filters": [
+        "cloud",
+        "leadership"
+      ],
+      "dialog": {
+        "eyebrow": "Cloud migration / Integration assurance",
+        "summary": "Quality for the most fragile part of a migration: the seam between what is still on-premises and what has already moved.",
+        "facts": [
+          {
+            "label": "Role",
+            "value": "Consultant — Quality Engineering / Team Lead"
+          },
+          {
+            "label": "Team",
+            "value": "14 SDETs"
+          },
+          {
+            "label": "Scope",
+            "value": "Integration assurance, automation, release readiness"
+          },
+          {
+            "label": "Context",
+            "value": "US industrial & automotive programme"
+          }
+        ],
+        "situation": "Business-critical applications were moving from on-premises infrastructure to the cloud in phases. The hardest risk was not any single service; it was the integration workflows crossing the migration boundary — systems on both sides, data moving between them, and downstream effects that a unit test could never prove.",
+        "changes": [
+          "Mapped the critical integration journeys and failure modes before choosing what to automate.",
+          "Defined a risk-based integration test strategy and release gates with architecture, application and data partners.",
+          "Built automated workflow checks for service contracts, data integrity and downstream behaviour.",
+          "Introduced Playwright with AI-assisted test design and triage, keeping human review on every change.",
+          "Grew ownership across the team of 14 SDETs so assurance was not concentrated in one expert."
+        ],
+        "outcome": "A repeatable integration assurance model that gives delivery leaders evidence of readiness before each cutover — and a team able to run it without me in every room.",
+        "footer": "Current engagement · 2022 — present",
+        "ctaLabel": "Talk about this kind of work"
+      }
+    },
+    {
+      "kicker": "In flight / Engineering practice",
+      "title": "Playwright OS",
+      "subtitle": "A practical operating model for AI-assisted automation",
+      "outcome": "Faster authoring and triage, with human review intact",
+      "metaLeft": "Team enablement",
+      "metaRight": "AI with judgement",
+      "filters": [
+        "ai"
+      ],
+      "dialog": {
+        "eyebrow": "Automation practice / AI + Playwright",
+        "summary": "An operating model for using AI inside automation without giving up engineering control.",
+        "facts": [
+          {
+            "label": "Role",
+            "value": "Automation Lead / Consultant"
+          },
+          {
+            "label": "Team",
+            "value": "14 SDETs"
+          },
+          {
+            "label": "Focus",
+            "value": "Playwright, AI-assisted authoring and triage"
+          },
+          {
+            "label": "Status",
+            "value": "Active practice"
+          }
+        ],
+        "situation": "The regression surface kept growing while every new test added maintenance cost. The team needed more coverage and faster feedback without turning the automation suite into a second product to maintain.",
+        "changes": [
+          "Treated AI as an accelerator, not an oracle: useful for drafting, scaffolding, summarising and suggesting — never for the final quality call.",
+          "Created reusable Playwright patterns, review standards and a shared prompt playbook.",
+          "Used AI to shorten test design and failure triage while keeping every output under human review.",
+          "Made the practice teachable, so the benefit could scale across the team rather than staying with a few power users."
+        ],
+        "outcome": "Faster test creation and clearer failure triage — plus a team that understands where AI helps and where engineering judgement still has to lead.",
+        "footer": "Ongoing practice",
+        "ctaLabel": "Compare approaches"
+      }
+    },
+    {
+      "kicker": "Banking / Automation leadership",
+      "title": "Ledger",
+      "subtitle": "Building a 6-SDET automation team for complex finance",
+      "outcome": "Predictable delivery and a stronger automation bench",
+      "metaLeft": "6 SDETs",
+      "metaRight": "Python + FastAPI",
+      "filters": [
+        "ai",
+        "leadership"
+      ],
+      "dialog": {
+        "eyebrow": "Banking & finance / Team building",
+        "summary": "Building the automation capability and the people behind a complex financial platform.",
+        "facts": [
+          {
+            "label": "Role",
+            "value": "Senior Test Engineer / Automation Lead"
+          },
+          {
+            "label": "Team",
+            "value": "6 SDETs"
+          },
+          {
+            "label": "Context",
+            "value": "SEI banking & finance programme"
+          },
+          {
+            "label": "Stack",
+            "value": "Python, FastAPI, REST APIs, CI/CD"
+          }
+        ],
+        "situation": "Financial workflows carry high data sensitivity and very little tolerance for regression. Delivery needed automation that could handle complex business rules without creating a fragile suite or a single-person dependency.",
+        "changes": [
+          "Led a 6-SDET automation team and defined the framework standards and CI/CD practices.",
+          "Built Python and FastAPI automation for complex financial workflows.",
+          "Owned hiring, onboarding and mentoring for the QA capability.",
+          "Created a delivery rhythm where automation evidence was part of the release conversation, not an afterthought."
+        ],
+        "outcome": "A more predictable delivery cadence and a stronger automation bench — with quality ownership distributed across the team.",
+        "footer": "Coforge · 2021 — 2022",
+        "ctaLabel": "Talk about team building"
+      }
+    }
+  ],
+  "emptyText": "No engagements in this track yet.",
+  "emptyAction": "Show all work",
+  "note": "Selected engagements. Some client details have been generalised for confidentiality."
+}

@@ -1,0 +1,36 @@
+<dialog class="case-dialog" id="case-{{slug}}" aria-labelledby="case-{{slug}}-title">
+  <div class="dialog-panel">
+    <header class="dialog-top">
+      <span>Case study / {{caseNumber}}</span>
+      <button class="dialog-close" type="button" data-dialog-close aria-label="Close case study">Close <span aria-hidden="true">×</span></button>
+    </header>
+    <div class="dialog-intro">
+      <p class="mono-label">{{dialog.eyebrow}}</p>
+      <h3 id="case-{{slug}}-title">{{title}}</h3>
+      <p>{{dialog.summary}}</p>
+    </div>
+    <dl class="dialog-facts">
+      {{#dialog.facts}}<div><dt>{{label}}</dt><dd>{{value}}</dd></div>{{/dialog.facts}}
+    </dl>
+    <div class="dialog-body">
+      <section>
+        <h4>The situation</h4>
+        <p>{{{dialog.situationHtml}}}</p>
+      </section>
+      <section>
+        <h4>What I changed</h4>
+        <ul>
+          {{#dialog.changesHtml}}<li>{{{.}}}</li>{{/dialog.changesHtml}}
+        </ul>
+      </section>
+    </div>
+    <div class="dialog-outcome">
+      <span>Outcome</span>
+      <p>{{{dialog.outcomeHtml}}}</p>
+    </div>
+    <footer class="dialog-foot">
+      <span>{{dialog.footer}}</span>
+      <a href="#contact" data-dialog-close>{{dialog.ctaLabel}}</a>
+    </footer>
+  </div>
+</dialog>

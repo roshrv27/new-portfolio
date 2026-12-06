@@ -1,0 +1,51 @@
+{
+  "availability": "Quality engineering consultant",
+  "eyebrow": "Quality engineering / AI / Cloud",
+  "headline": "I make complex systems",
+  "headlineAccent": "releasable.",
+  "lede": "I'm Ravi Roshan, a consultant at **Hitachi Digital Services** (formerly GlobalLogic). I lead a team of 14 SDETs through Playwright + AI automation and integration assurance for a legacy-to-cloud migration.",
+  "primaryCtaLabel": "View selected work",
+  "secondaryCtaLabel": "Start a conversation",
+  "role": {
+    "label": "Current seat",
+    "title": "Consultant — Quality Engineering",
+    "company": "Hitachi Digital Services",
+    "former": "(formerly GlobalLogic)"
+  },
+  "portrait": {
+    "image": "/media/portrait.jpg",
+    "alt": "Ravi Roshan",
+    "figureLabel": "FIG. 01",
+    "nameLabel": "RAVI ROSHAN",
+    "yearLabel": "2026",
+    "statusLabel": "Currently leading",
+    "statusValue": "14 SDETs",
+    "tagLeft": "Playwright + AI",
+    "tagRight": "Legacy → Cloud",
+    "noteTop": "Quality is not a phase.",
+    "noteBottom": "It is the system."
+  },
+  "stats": [
+    {
+      "value": "14",
+      "label": "SDETs led"
+    },
+    {
+      "value": "12+",
+      "label": "Years in quality"
+    },
+    {
+      "value": "10+",
+      "label": "Years in automation"
+    }
+  ],
+  "scrollLabel": "Scroll to the brief",
+  "marquee": [
+    "PLAYWRIGHT",
+    "AI-ASSISTED QA",
+    "CLOUD INTEGRATION",
+    "TEAM LEADERSHIP",
+    "TEST STRATEGY",
+    "CUTOVER CONFIDENCE"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "name": "Ravi Roshan",
+  "monogram": "RR",
+  "brandSubline": "quality engineering",
+  "url": "https://roshrv.pages.dev/",
+  "email": "roshan.rv27@gmail.com",
+  "location": "Greater Noida, India",
+  "locationShort": "Greater Noida, IN",
+  "coordinates": "28.4744° N / 77.5040° E",
+  "timezone": "IST",
+  "github": "https://github.com/roshrv27",
+  "seo": {
+    "title": "Ravi Roshan — Quality Engineering Consultant, AI & Cloud",
+    "description": "Ravi Roshan is a quality engineering consultant at Hitachi Digital Services (formerly GlobalLogic), leading 14 SDETs across Playwright + AI automation and legacy-to-cloud integration assurance.",
+    "ogTitle": "Ravi Roshan — Quality Engineering Consultant, AI & Cloud",
+    "ogDescription": "Quality engineering consultant at Hitachi Digital Services (formerly GlobalLogic), leading 14 SDETs across Playwright + AI and legacy-to-cloud assurance.",
+    "ogImage": "/media/og-image.jpg",
+    "ogImageAlt": "Ravi Roshan — quality engineering consultant at Hitachi Digital Services (formerly GlobalLogic)",
+    "locale": "en_GB"
+  }
+}

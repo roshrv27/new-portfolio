@@ -1,0 +1,61 @@
+{
+  "heading": "A senior toolkit.",
+  "headingAccent": "Not a checkbox list.",
+  "intro": "Deep enough to architect the approach, practical enough to debug the pipeline and lead the people running it.",
+  "items": [
+    {
+      "tag": "Current focus",
+      "title": "AI-assisted automation",
+      "description": "Playwright is the backbone. AI is the accelerator: better test design, faster authoring, sharper failure triage and less time lost to maintenance.",
+      "skills": [
+        "Playwright",
+        "AI test design",
+        "Smart triage",
+        "Prompt patterns",
+        "Human review"
+      ]
+    },
+    {
+      "tag": "Flagship programme",
+      "title": "Cloud integration assurance",
+      "description": "Quality for the seam between old and new. I validate the workflows that cross from on-premises to cloud — APIs, data, dependencies and downstream effects.",
+      "skills": [
+        "Legacy-to-cloud migration",
+        "Integration workflows",
+        "API contracts",
+        "Data integrity",
+        "Cutover readiness"
+      ]
+    },
+    {
+      "tag": "People + delivery",
+      "title": "Quality leadership",
+      "description": "A team of 14 SDETs is a system too. I set direction, create standards and grow ownership so quality scales beyond the lead's calendar.",
+      "skills": [
+        "Team leadership",
+        "Test strategy",
+        "Hiring + mentoring",
+        "Release governance",
+        "Stakeholder clarity"
+      ]
+    },
+    {
+      "tag": "Engineering base",
+      "title": "Build, not just advise",
+      "description": "Close enough to the code to make the strategy real. I can shape the framework, review the implementation and unblock the team when it matters.",
+      "skills": [
+        "TypeScript / JavaScript",
+        "Python",
+        "FastAPI",
+        "REST APIs",
+        "CI/CD"
+      ]
+    }
+  ],
+  "certification": {
+    "label": "Learning track",
+    "title": "Claude Certified Architect — Foundations & Professional",
+    "status": "In progress",
+    "description": "Studying how LLM systems are designed, evaluated and operated — and where that thinking makes quality engineering sharper. Not yet certified."
+  }
+}

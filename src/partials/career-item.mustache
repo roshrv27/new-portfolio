@@ -1,0 +1,17 @@
+<li class="career-item{{#current}} career-item--current{{/current}}" data-reveal>
+  <div class="career-marker"{{^current}} aria-hidden="true"{{/current}}>{{#current}}<span>Current</span>{{/current}}</div>
+  <div class="career-main">
+    <div class="career-head">
+      <div>
+        <h3>{{title}}</h3>
+        <p class="career-company">{{company}} <span>{{companyNote}}</span></p>
+      </div>
+      <p class="career-date">{{date}}</p>
+    </div>
+    <p class="career-summary">{{summary}}</p>
+    <ul class="career-list">
+      {{#highlightsHtml}}<li>{{{.}}}</li>{{/highlightsHtml}}
+    </ul>
+    {{#hasSkills}}<ul class="tag-list tag-list--career" aria-label="{{skillsAriaLabel}}">{{#skills}}<li>{{.}}</li>{{/skills}}</ul>{{/hasSkills}}
+  </div>
+</li>
