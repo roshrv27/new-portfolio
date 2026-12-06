@@ -44,13 +44,13 @@ Replace `portrait.jpg` with your own photo, keeping the same filename so no code
 
 ## Deploy on Cloudflare Pages
 
-The site is live at `https://roshrv.pages.dev`, served by the Cloudflare Pages project `roshrv`. Automatic Git deployments are not currently enabled for this project, so publish a new build from the dashboard or with Wrangler.
+The site is live at `https://roshrv.pages.dev`, served by the Cloudflare Pages project `roshrv`. Automatic Git deployments are enabled: every push to `main` triggers a new build and deploy.
 
-### Dashboard (direct upload)
+Only committed and pushed changes trigger a deployment. Local edits, or files changed in the Cloudflare dashboard, do not update the site automatically.
 
-1. Open **Workers & Pages → `roshrv` → Create deployment**.
-2. Upload the deployable files, or a zip containing them.
-3. Deploy, then verify the canonical, Open Graph, `og-image.jpg`, `robots.txt` and `sitemap.xml` URLs.
+### Dashboard fallback
+
+If automatic deployment is unavailable, open **Workers & Pages → `roshrv` → Create deployment**, upload the deployable files or a zip containing them, and deploy.
 
 The deployable files are:
 
