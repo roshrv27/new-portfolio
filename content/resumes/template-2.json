@@ -1,6 +1,6 @@
 {
   "templateName": "Digital Resume",
-  "activeTemplate": false,
+  "activeTemplate": true,
   "header": {
     "name": "Ravi Roshan",
     "title": "Consultant - Automation",
@@ -9,7 +9,7 @@
     "email": "roshan.rv27@gmail.com",
     "githubUrl": "https://github.com/roshrv27",
     "linkedinUrl": "www.linkedin.com/in/ravi-roshan-571aa7187",
-    "portfolioUrl": "https://roshrv.pages.dev/",
+    "portfolioUrl": "https://roshrv.pages.dev",
     "showLinkUrls": false
   },
   "theme": {
