@@ -23,10 +23,10 @@ const PAGE_WIDTH = 595.28;
 const PAGE_HEIGHT = 841.89;
 const TOP = 42;
 const BOTTOM = 804;
-const SIDEBAR = { x: 21, top: 26, width: 147, height: 790 };
-const LEFT = { x: 34, width: 130 };
-const NAME_BOX = { x: 25, width: 140 };
-const RIGHT = { x: 175, width: 393 };
+const SIDEBAR = { x: 21, top: 26, width: 169, height: 790 };
+const LEFT = { x: 34, width: 152 };
+const NAME_BOX = { x: 25, width: 158 };
+const RIGHT = { x: 197, width: 370 };
 
 const hex = (value) => {
   const int = Number.parseInt(value.slice(1), 16);
