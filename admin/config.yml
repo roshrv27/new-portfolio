@@ -1,12 +1,11 @@
 # yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
 
-# Replace the base_url below with the Sveltia CMS Authenticator Worker URL
-# after it has been deployed. See docs/cms-setup.md.
+# Sveltia CMS Authenticator Worker — see docs/cms-setup.md.
 backend:
   name: github
   repo: roshrv27/new-portfolio
   branch: main
-  base_url: https://roshrv-cms-auth.YOUR-SUBDOMAIN.workers.dev
+  base_url: https://sveltia-cms-auth.roshan-rv27.workers.dev
 
 app_title: Ravi Roshan — Content
 site_url: https://roshrv.pages.dev
