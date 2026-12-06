@@ -755,12 +755,12 @@ collections:
         label: Technical Skills
         label_singular: Skill
         widget: list
-        summary: "{{item}}"
-        fields:
-          - name: item
-            label: Skill
-            widget: string
-            required: true
+        summary: "{{skill}}"
+        field:
+          name: skill
+          label: Skill
+          widget: string
+          required: true
       - name: summary
         label: Professional Summary
         widget: text
@@ -770,34 +770,34 @@ collections:
         label: Profile Highlights
         label_singular: Highlight
         widget: list
-        summary: "{{item}}"
-        fields:
-          - name: item
-            label: Highlight
-            widget: text
-            required: true
-            hint: Use **bold** for emphasized phrases.
+        summary: "{{highlight}}"
+        field:
+          name: highlight
+          label: Highlight
+          widget: text
+          required: true
+          hint: Use **bold** for emphasized phrases.
       - name: achievements
         label: Achievements
         label_singular: Achievement
         widget: list
-        summary: "{{item}}"
-        fields:
-          - name: item
-            label: Achievement
-            widget: text
-            required: true
-            hint: Use **bold** for emphasized phrases.
+        summary: "{{achievement}}"
+        field:
+          name: achievement
+          label: Achievement
+          widget: text
+          required: true
+          hint: Use **bold** for emphasized phrases.
       - name: certifications
         label: Certifications
         label_singular: Certification
         widget: list
-        summary: "{{item}}"
-        fields:
-          - name: item
-            label: Certification
-            widget: string
-            required: true
+        summary: "{{certification}}"
+        field:
+          name: certification
+          label: Certification
+          widget: string
+          required: true
       - name: experience
         label: Professional Experience
         label_singular: Role
@@ -830,17 +830,18 @@ collections:
             label: Paragraph lines
             label_singular: Line
             widget: list
-            summary: "{{item}}"
+            summary: "{{line}}"
             hint: Keep each role to two or three short paragraphs so the résumé stays at two pages.
-            fields:
-              - name: item
-                label: Line
-                widget: text
-                required: true
+            field:
+              name: line
+              label: Line
+              widget: text
+              required: true
       - name: extraSections
         label: Extra sections
         label_singular: Extra section
         widget: list
+        required: false
         summary: "{{title}}"
         hint: Add new résumé sections here without code changes. Each section is appended at the end of the chosen column.
         fields:
@@ -871,9 +872,9 @@ collections:
             label_singular: Item
             widget: list
             summary: "{{item}}"
-            fields:
-              - name: item
-                label: Item
-                widget: text
-                required: true
-                hint: Use **bold** for emphasized phrases.
+            field:
+              name: item
+              label: Item
+              widget: text
+              required: true
+              hint: Use **bold** for emphasized phrases.
