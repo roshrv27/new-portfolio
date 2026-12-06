@@ -731,8 +731,13 @@ body.nav-open .menu-toggle span:last-child {
   font-size: 0.78rem;
 }
 
-.hero-role-copy em {
+.hero-role-copy .hero-role-company {
   color: var(--accent-text);
+  font-weight: 600;
+}
+
+.hero-role-copy em {
+  color: var(--muted);
   font-style: normal;
 }
 
@@ -978,12 +983,6 @@ body.nav-open .menu-toggle span:last-child {
   font-weight: 550;
   letter-spacing: -0.05em;
   line-height: 1;
-}
-
-.hero-stats sup {
-  color: var(--accent-text);
-  font-size: 0.55em;
-  vertical-align: super;
 }
 
 .hero-stats span {
@@ -1514,6 +1513,7 @@ body.nav-open .menu-toggle span:last-child {
 .filter span {
   color: var(--accent-text);
   font-size: 0.48rem;
+  font-variant-numeric: tabular-nums;
 }
 
 .filter:hover {
@@ -1605,6 +1605,27 @@ body.nav-open .menu-toggle span:last-child {
   line-height: 1.5;
 }
 
+.work-outcome {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 4px;
+  padding-left: 9px;
+  border-left: 1px solid var(--accent);
+  color: var(--text);
+  font-size: 0.76rem;
+  line-height: 1.45;
+}
+
+.work-outcome > span {
+  flex: none;
+  color: var(--accent-text);
+  font-family: var(--font-mono);
+  font-size: 0.46rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
 .work-meta {
   display: flex;
   flex-direction: column;
@@ -1633,6 +1654,35 @@ body.nav-open .menu-toggle span:last-child {
   background: var(--accent);
   color: var(--accent-ink);
   transform: rotate(45deg);
+}
+
+.work-empty {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-top: 0;
+  padding: 24px 12px;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.work-empty[hidden] {
+  display: none;
+}
+
+.work-empty button {
+  flex: none;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--accent);
+  background: transparent;
+  color: var(--accent-text);
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 .work-note {
@@ -1953,12 +2003,6 @@ body.nav-open .menu-toggle span:last-child {
   color: var(--muted);
   font-size: 0.53rem;
   letter-spacing: 0.04em;
-}
-
-.career-company span::before {
-  margin-right: 5px;
-  content: "/";
-  opacity: 0.6;
 }
 
 .career-date {
@@ -3063,6 +3107,11 @@ body.nav-open .menu-toggle span:last-child {
     font-size: 0.74rem;
   }
 
+  .work-outcome {
+    gap: 6px;
+    font-size: 0.69rem;
+  }
+
   .work-kicker {
     font-size: 0.45rem;
   }
@@ -3139,10 +3188,6 @@ body.nav-open .menu-toggle span:last-child {
     display: block;
     margin: 3px 0 0;
     font-size: 0.49rem;
-  }
-
-  .career-company span::before {
-    display: none;
   }
 
   .credentials-card,

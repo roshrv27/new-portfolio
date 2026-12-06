@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://raviroshan-v2.pages.dev/sitemap.xml
+Sitemap: https://roshrv.pages.dev/sitemap.xml

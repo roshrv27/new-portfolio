@@ -201,16 +201,42 @@
   /* Work filters --------------------------------------------------------- */
 
   const filters = Array.from(document.querySelectorAll("[data-filter]"));
-  const workItems = Array.from(document.querySelectorAll("[data-tags]"));
+  const workItems = Array.from(document.querySelectorAll("[data-work-list] [data-tags]"));
   const workCount = document.querySelector("[data-work-count]");
   const filterStatus = document.querySelector("[data-filter-status]");
+  const workEmpty = document.querySelector("[data-work-empty]");
+  const filterReset = document.querySelector("[data-filter-reset]");
+  const filterAliases = { ai: ["ai", "automation"] };
+
+  function itemMatchesFilter(item, name) {
+    if (name === "all") return true;
+    const tags = (item.getAttribute("data-tags") || "").split(/\s+/);
+    const wanted = filterAliases[name] || [name];
+    return wanted.some(function (tag) {
+      return tags.indexOf(tag) !== -1;
+    });
+  }
+
+  function countMatches(name) {
+    return workItems.reduce(function (total, item) {
+      return total + (itemMatchesFilter(item, name) ? 1 : 0);
+    }, 0);
+  }
+
+  function syncFilterCounts() {
+    filters.forEach(function (button) {
+      const count = button.querySelector("[data-filter-count]");
+      if (!count) return;
+      const name = button.getAttribute("data-filter") || "all";
+      count.textContent = String(countMatches(name)).padStart(2, "0");
+    });
+  }
 
   function applyFilter(name) {
     let visible = 0;
 
     workItems.forEach(function (item) {
-      const tags = (item.getAttribute("data-tags") || "").split(/\s+/);
-      const show = name === "all" || tags.indexOf(name) !== -1;
+      const show = itemMatchesFilter(item, name);
       item.hidden = !show;
       if (show) visible += 1;
     });
@@ -225,6 +251,10 @@
       workCount.textContent = visible + (visible === 1 ? " engagement" : " engagements");
     }
 
+    if (workEmpty) {
+      workEmpty.hidden = visible !== 0;
+    }
+
     if (filterStatus) {
       filterStatus.textContent =
         visible + (visible === 1 ? " engagement" : " engagements") + " shown.";
@@ -236,6 +266,19 @@
       applyFilter(button.getAttribute("data-filter") || "all");
     });
   });
+
+  if (filterReset) {
+    filterReset.addEventListener("click", function () {
+      applyFilter("all");
+      const allButton = filters.find(function (button) {
+        return button.getAttribute("data-filter") === "all";
+      });
+      if (allButton) allButton.focus();
+    });
+  }
+
+  syncFilterCounts();
+  applyFilter("all");
 
   /* Case study dialogs --------------------------------------------------- */
 
