@@ -1,9 +1,9 @@
 {
   "templateName": "Template 2",
-  "activeTemplate": false,
+  "activeTemplate": true,
   "header": {
     "name": "Ravi Roshan",
-    "title": "Quality Engineering Consultant",
+    "title": "Consultant - Automation",
     "phone": "+91-7827140503",
     "location": "Greater Noida",
     "email": "roshan.rv27@gmail.com",
@@ -66,7 +66,7 @@
     "SourceTree (Bitbucket)",
     "Git and SVN"
   ],
-  "summary": "Quality engineering consultant with more than a decade of experience across banking, pensions, automotive, energy and cloud programmes. I lead 14 SDETs at Hitachi Digital Services (formerly GlobalLogic), owning integration assurance for a legacy-to-cloud migration and Playwright + AI automation with human review. Certified in ISTQB Foundation and Google Cloud Associate Cloud Engineer.",
+  "summary": "Quality engineering consultant with more than a decade of experience across banking, pensions, automotive, energy and cloud programmes. I lead 14 SDETs at Hitachi Digital Services (formerly GlobalLogic), owning integration assurance for a legacy-to-cloud migration and Playwright + AI automation with human review. Certified in ISTQB Foundation and Google Cloud Associate Cloud Engineer.\n\nVisit My linked in Profile:\nhttps://roshrv.pages.dev/\n\nMy Portfolio:\nhttps://roshrv.pages.dev/",
   "highlights": [
     "**Strong structured testing knowledge** and thorough understanding of quality assurance testing methodologies **and concepts**, demonstrating deep knowledge and hands-on experience mainly with **Functional and Automation testing** across web and desktop applications",
     "**Led high-performing testing teams of 14, 6 and 4 SDETs** for large-scale cross-functional projects consisting of various web applications and web services",
@@ -94,9 +94,9 @@
   ],
   "experience": [
     {
-      "role": "Consultant — Quality Engineering",
+      "role": "Consultant",
       "company": "Hitachi Digital Services",
-      "companyNote": "(formerly GlobalLogic)",
+      "companyNote": "",
       "location": "Greater Noida",
       "dateRange": "2022 – Present",
       "lines": [
