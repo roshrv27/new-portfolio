@@ -1,39 +1,52 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Page not found — Ravi Roshan</title>
-  <meta name="description" content="The page you were looking for could not be found. Head back to Ravi Roshan's portfolio.">
+  <meta name="description" content="This page does not exist. Head back to Ravi Roshan's portfolio.">
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#fdf7ef">
+  <meta name="theme-color" content="#080a0d">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <script>
     (function () {
       var root = document.documentElement;
-      var theme = "light";
+      var theme = "dark";
       try {
-        var stored = localStorage.getItem("portfolio-theme");
+        var stored = localStorage.getItem("portfolio-v2-theme");
         if (stored === "light" || stored === "dark") theme = stored;
-        else if (window.matchMedia("(prefers-color-scheme: dark)").matches) theme = "dark";
+        else if (window.matchMedia("(prefers-color-scheme: light)").matches) theme = "light";
       } catch (error) {}
       root.setAttribute("data-theme", theme);
-      root.classList.add("js");
     })();
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Manrope:wght@400..800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-  <main class="container not-found">
-    <p class="section-kicker"><span>404</span> Not found</p>
-    <h1 class="section-title">This page slipped through the <em>cracks.</em></h1>
-    <p class="not-found-text">The link may be old, or the page may have moved. Let's get you back to something useful.</p>
-    <div class="hero-actions">
-      <a class="button" href="/">Back to home</a>
-      <a class="button button--ghost" href="/#contact">Get in touch</a>
+  <main class="error-page">
+    <div class="error-inner">
+      <a class="brand error-brand" href="/">
+        <span class="brand-mark" aria-hidden="true">RR<span>/</span></span>
+        <span class="brand-text">ravi roshan<small>quality engineering</small></span>
+      </a>
+
+      <p class="error-code"><span class="signal-dot" aria-hidden="true"></span> Error / 404</p>
+      <h1>This route doesn't <span>resolve.</span></h1>
+      <p class="error-copy">The link may be old, mistyped, or moved. The system is still running — let's get you back to something useful.</p>
+      <div class="error-actions">
+        <a class="button" href="/">Back to portfolio
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="button button--ghost" href="/#contact">Report a broken link</a>
+      </div>
+
+      <div class="error-meta">
+        <span>HTTP 404 — page not found</span>
+        <span>raviroshan-v2.pages.dev</span>
+      </div>
     </div>
   </main>
 </body>

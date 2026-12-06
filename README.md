@@ -1,25 +1,30 @@
-# Ravi Roshan — Portfolio
+# Ravi Roshan — Portfolio v2
 
-**Live:** https://raviroshan.pages.dev
+A second, independent portfolio for Ravi Roshan: a quality engineering consultant at **Hitachi Digital Services** (formerly GlobalLogic), leading a 14-person team across Playwright + AI automation and legacy-to-cloud integration assurance.
 
-Personal portfolio for Ravi Roshan, Senior Test Engineer & Automation Lead.
+This version uses a sharper engineering-dossier design — deep ink, signal lime, editorial typography and technical annotations — instead of the warm sunset palette of the first portfolio.
 
-A hand-built static site with no framework, build step, or external assets beyond Google Fonts.
+**Target URL:** `https://raviroshan-v2.pages.dev` once the Cloudflare Pages project is connected.
 
-## Run locally
+## Stack
+
+Plain HTML, CSS and JavaScript. No framework, no build step, no dependencies.
+
+## Preview locally
 
 ```bash
+cd new-portfolio
 python3 -m http.server 8000
 ```
 
-Open `http://localhost:8000`.
+Open `http://localhost:8000`. Serve over HTTP rather than opening `index.html` directly so the theme storage and asset paths behave normally.
 
 ## Structure
 
-- `index.html` — page content, project artwork, and case-study dialogs
-- `styles.css` — layout, sunset palette, themes, and responsive styles
-- `script.js` — theme persistence, mobile navigation, clock, filters, dialogs, and contact form
-- `portrait.jpg` — portrait image (currently a sunset monogram placeholder)
+- `index.html` — page content, case-study dialogs, contact form
+- `styles.css` — design system, dark/light themes and responsive layouts
+- `script.js` — theme persistence, mobile navigation, scroll effects, filters and dialogs
+- `portrait.jpg` — portrait image (currently a placeholder)
 - `favicon.svg` — site icon
 - `404.html` — custom not-found page
 - `robots.txt` — crawler rules and sitemap reference
@@ -27,16 +32,19 @@ Open `http://localhost:8000`.
 
 ## Portrait
 
-Replace `portrait.jpg` with your own photo, keeping the same filename so no code changes are needed. A landscape **4:3** image at **1200×900** or larger works best; the face should sit slightly above center because the image is cropped with `object-fit: cover`.
+Replace `portrait.jpg` with your own photo, keeping the same filename so no code changes are needed. A landscape **4:3** image at **1200×900** or larger works best. The face should sit slightly above centre because the hero portrait is cropped with `object-fit: cover`.
 
-## Deploy
+## Deploy on Cloudflare Pages
 
-The site is live on Cloudflare Pages at **https://raviroshan.pages.dev**.
+1. Open **Workers & Pages → Create → Pages → Connect to Git**.
+2. Select `roshrv27/new-portfolio`.
+3. Project name: `raviroshan-v2` (this gives `https://raviroshan-v2.pages.dev`).
+4. Production branch: `main`.
+5. Framework preset: **None**.
+6. Build command: `exit 0`.
+7. Build output directory: `/`.
+8. Deploy.
 
-- Project name: `raviroshan`
-- Production branch: `main`
-- Framework preset: **None**
-- Build command: `exit 0`
-- Build output directory: `/`
+If the repository does not appear, grant Cloudflare access to it under **GitHub → Settings → Applications → Cloudflare Pages**.
 
-If the project is connected to GitHub, every push to `main` redeploys automatically.
+The site has no build tooling, so any push to `main` can redeploy the static files directly.
