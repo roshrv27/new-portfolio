@@ -24,7 +24,8 @@ const PAGE_HEIGHT = 841.89;
 const TOP = 42;
 const BOTTOM = 804;
 const SIDEBAR = { x: 21, top: 26, width: 186, height: 790 };
-const LEFT = { x: 24, width: 170 };
+const LEFT = { x: 28, width: 166 };
+const HEADING_LEFT = { x: 24, width: 170 };
 const NAME_BOX = { x: 24, width: 172 };
 const RIGHT = { x: 214, width: 353 };
 
@@ -286,6 +287,8 @@ const textItem = (
     indent = 0,
     bulletText = null,
     bulletFont = "regular",
+    xOffset = 0,
+    alignName = false,
     color = COLORS.body,
     spaceBefore = 0,
     spaceAfter = 0,
@@ -301,6 +304,8 @@ const textItem = (
     indent,
     bulletText,
     bulletFont,
+    xOffset,
+    alignName,
     color,
     spaceBefore,
     spaceAfter,
@@ -323,7 +328,7 @@ const prepareItem = (fonts, item, columnWidth) => {
     item.height = item.lines[0].height + item.spaceAfter;
     return item;
   }
-  const width = columnWidth - (item.indent || 0);
+  const width = (item.alignName ? HEADING_LEFT.width : columnWidth) - (item.indent || 0) - (item.xOffset || 0);
   item.lines = wrapSegments(fonts, item.segments, item.size, width, item.leading);
   item.height = item.lines.reduce((sum, line) => sum + line.height, 0) + item.spaceAfter;
   return item;
@@ -458,12 +463,13 @@ const drawColumn = (doc, page, fonts, entries, column, links) => {
       continue;
     }
 
-    const x = column.x + (item.indent || 0);
+    const baseX = (item.alignName ? HEADING_LEFT.x : column.x) + (item.xOffset || 0);
+    const x = baseX + (item.indent || 0);
     item.lines.forEach((line, lineIndex) => {
       const baselineTop = y + line.maxSize * 0.82;
       if (item.bulletText && lineIndex === 0) {
         page.drawText(item.bulletText, {
-          x: column.x,
+          x: baseX,
           y: PAGE_HEIGHT - baselineTop,
           font: fontForSegment(fonts, { font: item.bulletFont, emoji: item.bulletFont === "emoji" }),
           size: item.bulletFont === "emoji" ? Math.min(11, item.size) : item.size,
@@ -541,6 +547,7 @@ const heading = (fonts, label, { icon = null, rightColumn = false } = {}) => {
       bulletFont: icon ? "emoji" : "regular",
       bulletColor: COLORS.heading,
       color: COLORS.heading,
+      alignName: !rightColumn,
       spaceBefore: rightColumn ? 0 : 10,
       spaceAfter: 10,
       keepWithNext: true
@@ -548,11 +555,12 @@ const heading = (fonts, label, { icon = null, rightColumn = false } = {}) => {
   );
 };
 
-const bullet = (fonts, text, { spaceAfter = 4, leading = 1.3 } = {}) =>
+const bullet = (fonts, text, { spaceAfter = 4, leading = 1.3, xOffset = 0 } = {}) =>
   textItem(fonts, text, {
     size: 10.2,
     leading,
     indent: 10,
+    xOffset,
     bulletText: "•",
     bulletFont: "regular",
     spaceAfter
@@ -563,9 +571,13 @@ const buildLeftItems = (fonts, resume) => {
   const { header, labels } = resume;
 
   items.push({ kind: "name", text: header.name, spaceAfter: 4 });
-  items.push(
-    textItem(fonts, header.title, { size: 14.5, leading: 1.18, spaceAfter: 14 })
-  );
+  const titleItem = textItem(fonts, header.title, {
+    size: 14.5,
+    leading: 1.18,
+    spaceAfter: 14,
+    alignName: true
+  });
+  items.push(titleItem);
 
   const contact = (icon, segments, spaceAfter = 12) =>
     textItem(fonts, segments, {
@@ -603,13 +615,19 @@ const buildLeftItems = (fonts, resume) => {
   });
 
   items.push(heading(fonts, labels.technicalSkills, { icon: "💻" }));
-  resume.technicalSkills.forEach((skill) => items.push(bullet(fonts, skill, { spaceAfter: 3.5 })));
+  resume.technicalSkills.forEach((skill) =>
+    items.push(bullet(fonts, skill, { spaceAfter: 3.5, xOffset: 4 }))
+  );
 
   items.push(heading(fonts, labels.achievements, { icon: "🏆" }));
-  resume.achievements.forEach((item) => items.push(bullet(fonts, item, { spaceAfter: 5 })));
+  resume.achievements.forEach((item) =>
+    items.push(bullet(fonts, item, { spaceAfter: 5, xOffset: 4 }))
+  );
 
   items.push(heading(fonts, labels.certifications, { icon: "🏅" }));
-  resume.certifications.forEach((item) => items.push(bullet(fonts, item, { spaceAfter: 5 })));
+  resume.certifications.forEach((item) =>
+    items.push(bullet(fonts, item, { spaceAfter: 5, xOffset: 4 }))
+  );
 
   return items;
 };
@@ -688,11 +706,19 @@ const applyExtraSections = (fonts, resume, leftItems, rightItems) => {
         rightColumn: section.column !== "left"
       })
     );
+    const leftDetailOffset = section.column === "left" ? 4 : 0;
     for (const itemText of section.items || []) {
       if (section.bodyType === "paragraphs") {
-        target.push(textItem(fonts, itemText, { size: 10.2, leading: 1.42, spaceAfter: 5 }));
+        target.push(
+          textItem(fonts, itemText, {
+            size: 10.2,
+            leading: 1.42,
+            spaceAfter: 5,
+            xOffset: leftDetailOffset
+          })
+        );
       } else {
-        target.push(bullet(fonts, itemText, { spaceAfter: 4 }));
+        target.push(bullet(fonts, itemText, { spaceAfter: 4, xOffset: leftDetailOffset }));
       }
     }
   }
